@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Job</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'jobs/Customer_Post_Jobs.css' %}" />
+</head>
+
+<body>
+  <header>
+    <div class="Logo">
+      <img src="{{ site_logo_url }}" alt="Site Logo" />
+    </div>
+
+    <div class="dropdown-box">
+      <form method="get" action="{% url 'search_technicians' %}">
+        <div class="dropdown-box">
+          <select name="skill" onchange="this.form.submit()">
+            <option selected disabled>What type of technician do you need?</option>
+            {% for skill in available_skills %}
+            <option value="{{ skill.name }}">{{ skill.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+
+    </div>
+    </div>
+
+    <div class="header-icons">
+      <div class="profile">
+        {% if customer_profile_picture %}
+        <img src="{{ customer_profile_picture.url }}" alt="Profile">
+        {% else %}
+        <div class="profile-placeholder"></div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="Main-container">
+    <aside class="sidebar">
+      <p class="welcome-text">Welcome Back <br> <span>{{ customer_name }}</span></p>
+
+      <nav class="nav-links">
+        <a href="{% url 'Customer_Dashboard' %}" class="nav-item" class="nav-item active"><i class=" fas fa-home"></i>
+          Dashboard</a>
+
+        <a href="{% url 'customer_payment_history' %}" class="nav-item">
+          <i class="fas fa-credit-card"></i> Payment History
+        </a>
+
+        <a href="{% url 'Customer_Activities' %}" class="nav-item"><i class="fas fa-clipboard-list"></i>
+          Posted Jobs</a>
+
+        <a href="{% url 'logout' %}" class="nav-item">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </nav>
+
+      <div class="job-stats">
+        <div class="stat-item total">
+          <div class="stat-top">
+            <i class="fas fa-briefcase"></i>
+            <span>Total Jobs Posted</span>
+          </div>
+          <div class="stat-count">{{ total_jobs_count }}</div>
+        </div>
+
+        <div class="stat-item active">
+          <div class="stat-top">
+            <i class="fas fa-check-circle"></i>
+            <span>Active Jobs</span>
+          </div>
+          <div class="stat-count">{{ active_jobs_count }}</div>
+        </div>
+
+
+        <div class="stat-item completed">
+          <div class="stat-top">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Completed Jobs</span>
+          </div>
+          <div class="stat-count">{{ completed_jobs_count }}</div>
+        </div>
+    </aside>
+
+
+    <div class="Middle-container">
+      <div class="Post-Problem">Post a Job</div>
+      <div class="form-container">
+        <!-- Success Modal -->
+        <!-- Toast Message -->
+        <div id="toast-container">
+          {% if messages %}
+          {% for message in messages %}
+          <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+
+
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'customer_post_job' %}">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label for="technician_type">What kind of technician you are searching for?
+                <span class="required">*</span></label>
+              <select name="title" id="title" required>
+                <option selected disabled value="">
+                  -- Select Technician Type --
+                </option>
+                <option selected disabled>What type of technician do you need?</option>
+                <option value="Health Care">Health Care</option>
+                <option value="Construction">Construction</option>
+                <option value="It Service">It Service</option>
+                <option value="Painter">Painter</option>
+                <option value="Cleaner">Cleaner</option>
+                <option value="Laundry">Laundry</option>
+                <option value="Pest Control">Pest Control</option>
+                <option value="Plumber">Plumber</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Vehicle Cleaning">Vehicle Cleaning</option>
+                <option value="Parlour at Home">Parlour at Home</option>
+                <option value="Disinfection">Disinfection</option>
+                <option value="Vet">Vet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="preferred_date">Preferred Service Date <span class="required">*</span></label>
+              <input type="date" name="preferred_date" id="Preferred-Service-Date" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budget">Estimated Budget <span class="required">*</span></label>
+              <input type="text" name="budget" id="Estimated-Budget" required />
+            </div>
+            <div class="form-group">
+              <label for="preferred_time">Preferred Service Time <span class="required">*</span></label>
+              <input type="time" name="preferred_time" id="Preferred-Service-Time" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">Location <span class="required">*</span></label>
+              <input type="text" name="location" id="Location" required />
+            </div>
+            <div class="form-group">
+              <label for="description">Description Of Problem <span class="required">*</span></label>
+              <textarea name="description" id="Description-of-Problem" required></textarea>
+            </div>
+          </div>
+
+          <div class="Uploading">
+            <h4>Upload a photo</h4>
+            <div class="Browse-btn">
+              <button class="browse">browse</button>
+            </div>
+          </div>
+          <input type="file" id="photoInput" name="photo" accept="image/*" style="display: none" />
+
+          <div class="submit-btn">
+            <button type="submit" class="submit">Submit</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  </div>
+</body>
+
+<script>
+  //to upload a file
+  const browseBtn = document.querySelector(".browse");
+  const photoInput = document.getElementById("photoInput");
+
+  browseBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    photoInput.click();
+  });
+
+  //To Post Problem
+
+
+  window.addEventListener('load', () => {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach(toast => {
+      // Remove from DOM after 3 seconds
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    });
+  });
+
+
+  // Set today's date as the minimum selectable date
+  const preferredDateInput = document.getElementById("Preferred-Service-Date");
+  const today = new Date().toISOString().split("T")[0];
+  preferredDateInput.setAttribute("min", today);
+
+</script>
+
+</html>

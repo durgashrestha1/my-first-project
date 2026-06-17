@@ -1,0 +1,52 @@
+{% extends "jobs/base.html" %}
+{% load static %}
+
+{% block title %}Payment History{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'jobs/Technician_View_Payments.css' %}" />
+{% endblock %}
+
+{% block content %}
+<h2>Payment History</h2>
+
+{% if payments %}
+
+<div class="payments-list">
+    {% for payment in payments %}
+    <div class="payment-card" style="border:1px solid #ddd; padding:15px; margin-bottom:15px; border-radius:8px;">
+        <p><strong>Customer:</strong> {{ payment.job_interest.job.customer.get_full_name }}</p>
+        <p><strong>Job:</strong> {{ payment.job_interest.job.title }}</p>
+        <p><strong>Amount:</strong> रू {{ payment.amount }}</p>
+        <p><strong>Voucher:</strong>
+            {% if payment.voucher %}
+            <img src="{{ payment.voucher.url }}" alt="Voucher Image"
+                style="max-width: 300px; border-radius: 5px; margin-top: 10px;" />
+            {% else %}
+            No voucher uploaded
+            {% endif %}
+        </p>
+        <p><strong>Status:</strong>
+            {% if payment.is_verified %}
+            <span style="color:green;">Payment Verified</span>
+            {% else %}
+            <span style="color:red;">Pending Verification</span>
+            {% endif %}
+        </p>
+
+        {% if not payment.is_verified %}
+        <form method="post" action="{% url 'technician_verify_payment' payment.id %}">
+            {% csrf_token %}
+            <button type="submit" class="verify-btn">Verify</button>
+        </form>
+        {% else %}
+        <button type="button" class="verify-btn" disabled>Verified</button>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No payments found.</p>
+{% endif %}
+<!-- Page-specific content ends here -->
+{% endblock %}

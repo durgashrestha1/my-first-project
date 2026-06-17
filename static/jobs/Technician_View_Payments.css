@@ -1,0 +1,84 @@
+/* --------------------------------------------------
+   Payments List + Cards
+-------------------------------------------------- */
+.payments-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.payment-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+}
+
+.payment-card p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.45;
+}
+
+.payment-card img {
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid #eef2f7;
+    background: #f8fafc;
+}
+
+/* Verify button */
+.verify-btn {
+    background-color: #007bff;
+    /* Primary blue */
+    color: #fff;
+    /* White text */
+    border: none;
+    border-radius: 6px;
+    /* Rounded corners */
+    padding: 8px 16px;
+    /* Button size */
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* Smooth hover effect */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect */
+.verify-btn:hover:not(:disabled) {
+    background-color: #0056b3;
+    /* Darker blue */
+    transform: translateY(-2px);
+    /* Slight lift on hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Disabled state */
+.verify-btn:disabled {
+    background-color: #28a745;
+    /* Green for "Verified" */
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* --------------------------------------------------
+   Responsive adjustments for Payments List
+-------------------------------------------------- */
+@media (max-width: 768px) {
+    .payments-list {
+        grid-template-columns: 1fr;
+    }
+}

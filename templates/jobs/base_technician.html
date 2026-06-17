@@ -1,0 +1,45 @@
+<!-- base_technician.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{% block title %}Technician Dashboard{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobs/Technician_Dashboard.css' %}">
+</head>
+
+<body>
+    <!-- Sidebar & Stats Section -->
+    <div class="sidebar">
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            {% if is_subscribed %}
+            <div class="stat-card">
+                <p>Jobs Applied</p>
+                <h3>{{ jobs_applied_count }}</h3>
+            </div>
+            <div class="stat-card">
+                <p>Jobs Assigned</p>
+                <h3>{{ jobs_accepted_count }}</h3>
+            </div>
+            <div class="stat-card">
+                <p>Jobs Completed</p>
+                <h3>{{ jobs_completed_count }}</h3>
+            </div>
+            <div class="stat-card">
+                <p>Average Rating</p>
+                <h3>{{ average_rating }}</h3>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        {% block content %}
+        <!-- Page-specific content goes here -->
+        {% endblock %}
+    </div>
+</body>
+
+</html>

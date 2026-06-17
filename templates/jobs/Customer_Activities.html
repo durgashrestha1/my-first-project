@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Activities</title>
+  <link rel="stylesheet" href="{% static 'jobs/Customer_Activitiess.css' %}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+
+  <header class="header">
+    <div class="logo">
+      <img src="{{ site_logo_url }}" alt="Site Logo" />
+    </div>
+
+    <div class="dropdown-box">
+      <form method="get" action="{% url 'search_technicians' %}">
+        <select name="skill" onchange="this.form.submit()">
+          <option selected disabled>What type of technician do you need?</option>
+          {% for skill in available_skills %}
+          <option value="{{ skill.name }}">{{ skill.name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    <div class="header-icons">
+      <div class="profile">
+        {% if customer_profile_picture %}
+        <img src="{{ customer_profile_picture.url }}" alt="Profile">
+        {% else %}
+        <div class="profile-placeholder"></div>
+        {% endif %}
+      </div>
+
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <aside class="sidebar">
+      <p class="welcome-text">
+        Welcome Back <br />
+        <span>{{ customer_name }}</span>
+      </p>
+
+      <nav class="nav-links">
+        <a href="{% url 'Customer_Dashboard' %}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="{% url 'customer_payment_history' %}" class="nav-item">
+          <i class="fas fa-credit-card"></i> Payment History
+        </a>
+        <a href="{% url 'Customer_Activities' %}" class="nav-item">
+          <i class="fas fa-clipboard-list"></i> Posted Jobs
+        </a>
+        <a href="{% url 'logout' %}" class="nav-item">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </nav>
+
+      <div class="job-stats">
+        <div class="stat-item total">
+          <div class="stat-top">
+            <i class="fas fa-briefcase"></i>
+            <span>Total Jobs Posted</span>
+          </div>
+          <div class="stat-count">{{ total_jobs_count }}</div>
+        </div>
+
+        <div class="stat-item active">
+          <div class="stat-top">
+            <i class="fas fa-check-circle"></i>
+            <span>Active Jobs</span>
+          </div>
+          <div class="stat-count">{{ active_jobs_count }}</div>
+        </div>
+
+
+        <div class="stat-item completed">
+          <div class="stat-top">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Completed Jobs</span>
+          </div>
+          <div class="stat-count">{{ completed_jobs_count }}</div>
+        </div>
+
+    </aside>
+
+
+    <main class="content">
+      <div id="toast-container">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="jobs-container">
+        {% if job_with_interests %}
+        {% for item in job_with_interests %}
+        <div class="job-card">
+          <h3>{{ item.job.title }}</h3>
+          <p><strong>Budget:</strong> Rs {{ item.job.budget }}</p>
+          <p><strong>Location:</strong> {{ item.job.location }}</p>
+          <p><strong>Date:</strong> {{ item.job.preferred_date }} at {{ item.job.preferred_time }}</p>
+          <p><strong>Description:</strong> {{ item.job.description }}</p>
+          {% if item.job.image %}
+          <img src="{{ item.job.image.url }}" alt="Job Image" />
+          {% endif %}
+
+          <h4>Interested Technicians:</h4>
+          {% if item.interests %}
+          {% for interest in item.interests %}
+          <div class="technician-entry" style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            {% if interest.technician.technician_profile.profile_photo %}
+            <img src="{{ interest.technician.technician_profile.profile_photo.url }}" alt="Profile Photo" width="50"
+              height="50" />
+            {% else %}
+            <img src="{% static 'jobs/default_profile.png' %}" alt="Default Photo" width="50" height="50" />
+            {% endif %}
+
+            <span>{{ interest.technician.technician_profile.full_name }}</span>
+
+            {% if interest.status == 'pending' %}
+            <form method="POST"
+              action="{% url 'assign_technician' job_id=item.job.id technician_id=interest.technician.id %}"
+              style="display:inline;">
+              {% csrf_token %}
+              <button type="submit">Assign Task</button>
+            </form>
+
+            <form method="POST"
+              action="{% url 'reject_technician' job_id=item.job.id technician_id=interest.technician.id %}"
+              style="display:inline;">
+              {% csrf_token %}
+              <button type="submit">Reject</button>
+            </form>
+
+            {% elif interest.status == 'assigned' %}
+            <button type="button" disabled style="color: green; font-weight: bold;">Already Assigned</button>
+            {% elif interest.status == 'rejected' %}
+            <button type="button" disabled style="color: red;">Rejected</button>
+            {% endif %}
+          </div>
+          {% endfor %}
+          {% else %}
+          <p>No technicians have shown interest yet.</p>
+          {% endif %}
+
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="no-jobs">No job activities found.</p>
+        {% endif %}
+      </div>
+    </main>
+
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="{% url 'home' %}" class="footer-logo">
+        <img src="{{ site_logo_url }}" alt="Site Logo" />
+      </a>
+      <span class="footer-text">Connecting you with trusted local technicians</span>
+    </div>
+  </footer>
+</body>
+<script>
+  window.addEventListener('load', () => {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach(toast => {
+      setTimeout(() => toast.remove(), 3000); // 3 seconds
+    });
+  });
+
+
+</script>
+
+</html>

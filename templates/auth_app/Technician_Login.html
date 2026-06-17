@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Login - Sewamitra</title>
+    <link rel="stylesheet" href="{% static 'auth_app/Technician_Login.css' %}">
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="left-section">
+            <h1>Get discovered. Get hired. Get working.</h1>
+            <div class="logo-container">
+                <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="inner-right">
+                <div class="Technician-login">
+                    Technician Login
+                </div>
+
+                <form method="POST" action="{% url 'Technician_Login' %}">
+                    {% csrf_token %}
+
+                    {% if error %}
+                        <p style="color: red; margin-bottom: 10px;">{{ error }}</p>
+                    {% endif %}
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label><br>
+                            <input type="email" name="email" id="email" placeholder="Enter your e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Password">Password<span class="required"></span></label><br>
+                            <div style="position: relative;">
+                                <input type="password" name="password" id="Password" placeholder="Enter your password"
+                                    required>
+                                <span class="toggle-icon" onclick="togglePassword('Password')"
+                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                                    👁️
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Log-btn">
+                        <button type="submit" class="submit">Login</button>
+                    </div>
+                </form>
+
+                <div class="forget-password">
+                    <a href="{% url 'Technician_Email_Verification' %}" class="forget">Forgot Password?</a>
+                </div>
+
+                <div class="text">Or<br> Don't have an Account?</div>
+
+                <div class="register-here">
+                    <a href="{% url 'Technician_registration' %}" class="register">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <a href="{% url 'home' %}" class="footer-logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+            </a>
+            <span class="footer-text">Get discovered. Get hired. Get working.</span>
+        </div>
+    </footer>
+
+    <script>
+        function togglePassword(id) {
+        const field = document.getElementById(id);
+        field.type = field.type === 'password' ? 'text' : 'password';
+    }
+        // Auto-focus on email field
+        document.getElementById('email').focus();
+    </script>
+</body>
+
+</html>

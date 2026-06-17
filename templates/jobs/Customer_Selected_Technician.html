@@ -1,0 +1,165 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'jobs/Customer_Selected_Technician.css' %}">
+</head>
+
+<body>
+    <header>
+        <div class="Logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </div>
+
+        <div class="dropdown-box">
+            <form method="get" action="{% url 'search_technicians' %}">
+                <div class="dropdown-box">
+                    <select name="skill" onchange="this.form.submit()">
+                        <option selected disabled>What type of technician do you need?</option>
+                        {% for skill in available_skills %}
+                        <option value="{{ skill.name }}">{{ skill.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+        </div>
+        </div>
+
+        <div class="header-icons">
+           
+            <div class="profile">
+                {% if customer_profile_picture %}
+                <img src="{{ customer_profile_picture.url }}" alt="Profile">
+                {% else %}
+                <div class="profile-placeholder"></div>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <div class="Main-container">
+        <aside class="sidebar">
+            <p class="welcome-text">Welcome Back <br> <span>{{ customer_name }}</span></p>
+            <nav class="nav-links">
+                <a href="{% url 'Customer_Dashboard' %}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-credit-card"></i> Payment History</a>
+                <a href="{% url 'Customer_Activities' %}" class="nav-item"><i class="fas fa-clipboard-list"></i> Posted
+                    Jobs</a>
+            </nav>
+            <div class="job-stats">
+                <div class="stat-item total">
+                    <div class="stat-top"><i class="fas fa-briefcase"></i><span>Total Jobs Posted</span></div>
+                    <div class="stat-count">{{ total_jobs_count }}</div>
+                </div>
+                <div class="stat-item active">
+                    <div class="stat-top"><i class="fas fa-check-circle"></i><span>Active Jobs</span></div>
+                    <div class="stat-count">2</div>
+                </div>
+                <div class="stat-item completed">
+                    <div class="stat-top"><i class="fas fa-clipboard-check"></i><span>Completed Jobs</span></div>
+                    <div class="stat-count">3</div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="Middle-container">
+            <h2 style="margin-left: 20px;">Technicians with Skill: {{ selected_skill }}</h2>
+
+            <!-- Location Filter Form -->
+            <form method="get" action="{% url 'search_technicians_by_skill' %}"
+                style="margin-left: 20px; margin-bottom: 20px;">
+                <input type="hidden" name="skill" value="{{ selected_skill }}">
+                <label for="location">Filter by Preferred Location:</label>
+                <input type="text" id="location" name="location" value="{{ location_query }}"
+                    placeholder="Enter location..."
+                    style="padding: 5px; margin-left: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                <button type="submit"
+                    style="padding: 6px 12px; background-color: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Filter
+                </button>
+            </form>
+
+            <!-- Technician List -->
+            <div class="technician-list" style="display: flex; flex-wrap: wrap; gap: 20px; padding: 20px;">
+                {% for tech in technicians %}
+                <div class="technician-card"
+                    style="border: 1px solid #ccc; border-radius: 10px; padding: 15px; width: 300px; background-color: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                    {% if tech.profile_photo %}
+                    <img src="{{ tech.profile_photo.url }}" alt="Profile Photo"
+                        style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
+                    {% else %}
+                    <img src="{% static 'default_profile.png' %}" alt="Default Photo"
+                        style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px;">
+                    {% endif %}
+
+                    <h3>{{ tech.full_name }}</h3>
+                    <p><strong>Email:</strong> {{ tech.email }}</p>
+                    <p><strong>Phone:</strong> {{ tech.phone }}</p>
+                    <p><strong>Address:</strong> {{ tech.address }}</p>
+                    <p><strong>Current Location:</strong> {{ tech.current_location }}</p>
+                    <p><strong>Preferred Location:</strong> {{ tech.preferred_location }}</p>
+                    <p><strong>Experience:</strong> {{ tech.experience }}</p>
+                    <p><strong>Skills:</strong>
+                        {% for skill in tech.skills.all %}
+                        {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+
+                    <!-- Chat button inside card -->
+                    <!-- <div style="text-align: center; margin-top: 15px;">
+                        <button
+                            style="padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                            Chat
+                        </button>
+                    </div> -->
+                </div>
+                {% empty %}
+                <p style="margin-left: 20px;">No technicians found for this skill and location.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="Right-Cotainer">
+            <div class="Post-job">
+                <i class="fas fa-plus"></i>
+                <a href="{% url 'customer_post_job' %}">Post a job</a>
+            </div>
+            <div class="Right-last">
+                <div class="service-working">
+                    <p>How our service works</p>
+                </div>
+                <div class="image1"><img src="{% static 'Step1.png' %}" alt="step1"></div>
+                <div class="image2"><img src="{% static 'Step2.png' %}" alt="step2"></div>
+                <div class="image3"><img src="{% static 'Step 3.png' %}" alt="step3"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    document.querySelector('.footer-logo')?.addEventListener('click', function () {
+        window.location.href = 'index.html';
+    });
+
+    document.getElementById("user-name").textContent = fetchedUserName;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        fetch('/api/get-worker-name?job=plumber')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('workerName').textContent = data.name;
+            })
+            .catch(error => {
+                document.getElementById('workerName').textContent = "Unavailable";
+                console.error('Error fetching worker name:', error);
+            });
+    });
+</script>
+
+</html>

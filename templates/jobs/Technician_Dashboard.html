@@ -1,0 +1,110 @@
+{% extends "jobs/base.html" %}
+{% load static %}
+
+{% block title %}Technician Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'jobs/Technician_Dashboard.css' %}" />
+{% endblock %}
+
+{% block content %}
+<!-- Unique Jobs Section -->
+<div class="jobs-section">
+  <!-- Toast Message -->
+  <!-- <div id="toast-container">
+    {% if messages %}
+    {% for message in messages %}
+    <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+  </div> -->
+
+  <h2>Available Jobs</h2>
+  {% if free_plan_limit_reached %}
+  <div class="alert alert-info">
+    Free plan limit: maximum 5 job applications. Subscribe to continue applying beyond this limit.
+  </div>
+  {% endif %}
+
+  <div class="jobs-grid">
+    {% if jobs %}
+    {% for job in jobs %}
+    <div class="job-card">
+      <h3>{{ job.title }}</h3>
+      <p><strong>Location:</strong> {{ job.location }}</p>
+      <p><strong>Date:</strong> {{ job.preferred_date }}</p>
+      <p><strong>Time:</strong> {{ job.preferred_time }}</p>
+      <p><strong>Budget:</strong> Rs. {{ job.budget }}</p>
+      <p><strong>Description:</strong> {{ job.description }}</p>
+      {% if job.image %}
+      <p>
+        <img src="{{ job.image.url }}" alt="Job Image" style="max-width: 100%; border-radius: 5px" />
+      </p>
+      {% endif %}
+
+      {# ✅ Completed jobs #}
+      {% if job.status == "completed" %}
+      {% if job.id in assigned_to_me_job_ids %}
+      <p style="margin-top: 10px; font-weight: bold; color: gray;">
+        ✅ This job is completed.
+      </p>
+      {% endif %}
+
+      {# 📌 Assigned to me (keep chat available) #}
+      {% elif job.id in assigned_to_me_job_ids %}
+      <p style="margin-top: 10px; font-weight: bold; color: green;">
+        📌 You are assigned to this task.
+      </p>
+      <button class="take-subscription-btn open-chat-panel" data-job-id="{{ job.id }}">
+        Chat With Customer
+      </button>
+
+      {# 🚫 Assigned to someone else #}
+      {% elif job.id in assigned_job_ids %}
+      <p style="margin-top: 10px; font-weight: bold; color: gray;">
+        🚫 This task is already assigned to another technician.
+      </p>
+
+      {# ❌ Rejected jobs #}
+      {% elif job.id in rejected_job_ids %}
+      <p style="margin-top: 10px; font-weight: bold; color: red;">
+        ❌ You are rejected for this job.
+      </p>
+
+      {# 🟡 Normal jobs (apply/chat flow) #}
+      {% else %}
+      {% if has_profile %}
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button class="take-subscription-btn open-chat-panel" data-job-id="{{ job.id }}">
+          Chat With Customer
+        </button>
+
+        {% if job.id in applied_job_ids %}
+        <button class="apply-job-btn" disabled>Already Applied</button>
+        {% else %}
+        <form method="POST" action="{% url 'apply_for_job' job.id %}">
+          {% csrf_token %}
+          <button type="submit" class="apply-job-btn">Apply For Job</button>
+        </form>
+        {% endif %}
+      </div>
+      {% else %}
+      <button class="take-subscription-btn" onclick="showModal()">Apply</button>
+      {% endif %}
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No jobs available at the moment.</p>
+    {% endif %}
+  </div>
+</div>
+<script>
+  // window.addEventListener('load', () => {
+  //   const toasts = document.querySelectorAll('.toast');
+  //   toasts.forEach(toast => {
+  //     setTimeout(() => toast.remove(), 3000); // remove after 3 seconds
+  //   });
+  // });
+</script>
+{% endblock %}

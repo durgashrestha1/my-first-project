@@ -1,0 +1,43 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'chat/customer_chat_list.css' %}">
+<div class="chat-list-container">
+    <div class="chat-list-title">
+        <h2>Inbox</h2>
+    </div>
+    {% if chatroom_data %}
+    {% for chat in chatroom_data %}
+    <div class="chat-list-item open-chat-panel" data-chatroom-id="{{ chat.room.id }}" style="cursor:pointer;">
+
+        <div class="chat-avatar-wrap">
+            {% if chat.room.technician.technician_profile.profile_photo %}
+            <img src="{{ chat.room.technician.technician_profile.profile_photo.url }}" alt="avatar" class="chat-avatar">
+            {% else %}
+            <img src="{% static 'chat/default-avatar.png' %}" alt="avatar" class="chat-avatar">
+            {% endif %}
+        </div>
+
+        <div class="chat-user-info">
+            <strong>{{chat.room.technician.get_full_name|default:chat.room.technician.username}}</strong>
+            <p class="last-message">
+                {% if chat.last_message %}
+                {{ chat.last_message.content|truncatechars:35 }}
+                {% else %}
+                No messages yet
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="chat-meta">
+            {% if chat.unread_count > 0 %}
+                <span class="chat-badge">{{ chat.unread_count }}</span>
+            {% endif %}
+            {% if chat.last_message %}
+                <span class="chat-timestamp">{{ chat.last_message.timestamp|date:"M d, H:i" }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="no-messages">No messages yet.</div>
+    {% endif %}
+</div>

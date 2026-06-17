@@ -1,0 +1,101 @@
+{% extends "jobs/base.html" %}
+{% load static %}
+
+{% block title %}Technician Completed Jobs{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'jobs/Technician_Completed_Jobs.css' %}">
+<style>
+    /* Page-specific CSS */
+    .jobs-grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    .job-card {
+        background: #ffffff;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .job-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .job-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .job-card .customer-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .job-card .customer-info img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .job-card .detail {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+
+    .job-card .detail i {
+        color: #3b82f6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>My Completed Jobs</h1>
+
+    <div class="jobs-grid">
+        {% if completed_jobs %}
+        {% for job in completed_jobs %}
+        <div class="job-card">
+            <!-- Job Title with Icon -->
+            <h3><i class="fas fa-briefcase" style="color:#3b82f6;"></i> {{ job.title }}</h3>
+
+            <!-- Customer Info -->
+            <div class="customer-info">
+                {% if job.customer.customer_profile.profile_photo %}
+                <img src="{{ job.customer.customer_profile.profile_photo.url }}" alt="Profile Picture">
+                {% endif %}
+                <span><strong>Customer:</strong> {{ job.customer.customer_profile.full_name }}</span>
+            </div>
+
+            <!-- Job Description -->
+            <p><strong>Description:</strong> {{ job.description }}</p>
+
+            <!-- Budget with Icon -->
+            <div class="detail">
+                <i class="fas fa-coins"></i>
+                <span><strong>Budget:</strong> रू {{ job.budget }}</span>
+            </div>
+
+            <!-- Location with Icon -->
+            <div class="detail">
+                <i class="fas fa-map-marker-alt"></i>
+                <span><strong>Location:</strong> {{ job.location }}</span>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No completed jobs yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

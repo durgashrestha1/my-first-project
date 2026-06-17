@@ -1,0 +1,93 @@
+{% extends 'jobs/base.html' %}
+
+{% load static %}
+
+{% block title %}Technician Take Subscription{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'payment\Technician_Take_Subscriptions.css' %}">
+{% endblock %}
+{% block content %}
+<div class="dashboard">
+
+    <div class="payment-section">
+        <h2>Submit Payment Voucher</h2>
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="account_number">Account Number</label>
+                    <input type="text" id="account_number" value="{{ admin_account_number }}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_months">Number of Months</label>
+                    {{ form.months }}
+                </div>
+
+                <div class="form-group">
+                    <label for="total-amount">Total Amount</label>
+                    <input type="text" id="total-amount" readonly>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label>Upload Voucher Image</label>
+                {{ form.voucher_image }}
+            </div>
+
+            <div class="submit-btn">
+                <button type="submit" class="submit">Submit</button>
+            </div>
+        </form>
+
+        <p class="note">Please upload the voucher after depositing the amount mentioned. Admin will verify your payment.
+        </p>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="subscriptionModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <h2>Upgrade Required</h2>
+        <p>You need to create a profile before applying for jobs.</p>
+        <button class="upgrade-now-btn" onclick="window.location.href='{% url 'technician_create_profile' %}'">Create
+            Profile</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Calculate total amount
+        const monthsInput = document.getElementById("id_months");
+        const totalAmountInput = document.getElementById("total-amount");
+        if (monthsInput) {
+            monthsInput.addEventListener("input", function () {
+                const months = parseInt(monthsInput.value) || 0;
+                totalAmountInput.value = months * 200;
+            });
+        }
+
+        // Auto-fade flash messages
+        setTimeout(function () {
+            document.querySelectorAll(".flash-message").forEach(msg => {
+                msg.style.transition = "opacity 0.5s ease-out";
+                msg.style.opacity = 0;
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 4000);
+    });
+
+    function showModal() {
+        document.getElementById("subscriptionModal").classList.add("show");
+    }
+
+    function closeModal() {
+        document.getElementById("subscriptionModal").classList.remove("show");
+    }
+</script>
+{% endblock %}

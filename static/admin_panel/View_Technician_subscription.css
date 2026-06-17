@@ -1,0 +1,279 @@
+/* =============== GLOBAL THEME =============== */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f4f6f9, #eef2f7);
+    color: #333;
+}
+
+/* =============== HEADER =============== */
+header {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 12px 12px;
+}
+
+.logo img {
+    height: 50px;
+    width: 50px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Profile Image */
+.admin-profile-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.admin-profile-img:hover {
+    transform: scale(1.08);
+}
+
+/* =============== MAIN LAYOUT =============== */
+.Main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 25px;
+}
+
+/* Sidebar */
+.Left-container {
+    display: flex;
+    flex-direction: column;
+    /* stack items vertically */
+    gap: 15px;
+    background: #fff;
+    flex: 0 1 260px;
+    border-radius: 16px;
+    padding: 25px 20px;
+    min-height: 650px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 20px;
+}
+
+.Left-container h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #444;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    width: 100%;
+}
+
+.sidebar-item i {
+    font-size: 18px;
+    color: #6a11cb;
+    transition: color 0.3s ease;
+}
+
+.sidebar-item:hover {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.sidebar-item:hover i {
+    color: #fff;
+}
+
+/* =============== MIDDLE CONTENT =============== */
+.Middle-container {
+    flex: 1;
+    min-width: 300px;
+    padding: 25px 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.Middle-container h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #222;
+    font-weight: 700;
+}
+
+/* =============== TECHNICIAN CARDS =============== */
+.technician-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 25px;
+}
+
+.technician-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 6px solid #6a11cb;
+    position: relative;
+}
+
+.technician-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(106, 17, 203, 0.2);
+}
+
+/* Technician Photo */
+.technician-photo img,
+.photo-placeholder {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: #e0e0e0;
+    border: 2px solid #ddd;
+}
+
+/* Info */
+.technician-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.technician-info h4 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #222;
+    font-weight: 600;
+}
+
+.technician-info p {
+    margin: 6px 0;
+    font-size: 15px;
+    color: #444;
+}
+
+/* Uploaded Voucher */
+.technician-info img {
+    margin-top: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    max-height: 200px;
+    object-fit: contain;
+}
+
+/* Verify Button */
+.verify-btn {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 117, 252, 0.25);
+}
+
+.verify-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+}
+
+/* =============== STATUS BADGES =============== */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+}
+
+/* Verified */
+.status-verified {
+    background: #e0f8e9;
+    color: #2d8659;
+    border: 1px solid #2d8659;
+}
+
+/* Pending */
+.status-pending {
+    background: #fff4e5;
+    color: #b36b00;
+    border: 1px solid #b36b00;
+}
+
+/* Failed */
+.status-failed {
+    background: #fde8e8;
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 1024px) {
+    .Main-container {
+        flex-direction: column;
+    }
+
+    .Left-container {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+
+    .Middle-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-btn,
+    .payment,
+    .details,
+    .logout-btn {
+        font-size: 14px;
+    }
+
+    .Middle-container h1 {
+        font-size: 22px;
+    }
+
+    .technician-info h4 {
+        font-size: 16px;
+    }
+}

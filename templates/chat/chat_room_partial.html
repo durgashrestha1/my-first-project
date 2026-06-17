@@ -1,0 +1,45 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'chat/chat_room.css' %}">
+
+<div class="chat-room-wrapper">
+    <div class="chat-header">
+        <div class="chat-header-left">
+            {% if request.user == chatroom.technician %}
+            {% if chatroom.customer.customer_profile.profile_photo %}
+            <img src="{{ chatroom.customer.customer_profile.profile_photo.url }}" alt="avatar" class="chat-avatar">
+            {% else %}
+            <img src="{% static 'chat/default-avatar.png' %}" alt="avatar" class="chat-avatar">
+            {% endif %}
+            {% else %}
+            {% if chatroom.technician.technician_profile.profile_photo %}
+            <img src="{{ chatroom.technician.technician_profile.profile_photo.url }}" alt="avatar" class="chat-avatar">
+            {% else %}
+            <img src="{% static 'chat/default-avatar.png' %}" alt="avatar" class="chat-avatar">
+            {% endif %}
+            {% endif %}
+
+            <div class="chat-header-info">
+                <div class="chat-name">
+                    {% if request.user == chatroom.technician %}
+                    Chat With {{chatroom.customer.get_full_name|default:chatroom.customer.username }}
+                    {% else %}
+                    Chat With {{chatroom.technician.get_full_name|default:chatroom.technician.username }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chat-box" aria-live="polite">
+        {% include 'chat/messages_partial.html' %}
+    </div>
+
+    <form method="post" id="chat-form" data-room-id="{{ chatroom.id }}" class="chat-form">
+        {% csrf_token %}
+        {% if chatroom.job %}
+        <input type="hidden" name="job_id" value="{{ chatroom.job.id }}">
+        {% endif %}
+        <input type="text" name="message" placeholder="Type your message..." required class="chat-input">
+        <button type="submit" class="chat-send-btn">Send</button>
+    </form>
+</div>

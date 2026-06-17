@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SewaMitra | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'auth_app/About_Us.css' %}">
+</head>
+
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="footer-logo">
+        <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </a>
+        <h1>SewaMitra</h1>
+        <br>
+        <br>
+        <p>Connecting Skilled Hands with Trusted Help – Anytime, Anywhere.</p>
+    </header>
+
+    <section class="hero">
+
+        <h2>Your Trusted Service Partner</h2>
+        <p>SewaMitra is your reliable platform for finding certified technicians—plumbers, electricians, and more—with
+            just a few clicks.</p>
+        <div class="cta-buttons">
+            <a href="#">Post a Job</a>
+            <a href="#">Become a Technician</a>
+            <a href="#">Admin Panel</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <i class="fas fa-user-check"></i>
+            <h3>Verified Technicians</h3>
+            <p>All technicians go through OTP-based email verification for security and trust.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-comments"></i>
+            <h3>Chat-Based Negotiation</h3>
+            <p>Discuss job details with technicians before confirming the service.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-search-location"></i>
+            <h3>Smart Job Filters</h3>
+            <p>Search and filter jobs or technicians based on location, budget, or skill.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-receipt"></i>
+            <h3>Voucher Payment</h3>
+            <p>Secure and easy voucher-based payment system for both parties.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-star"></i>
+            <h3>Badges & Ratings</h3>
+            <p>Earn trust through ratings, reviews, and achievement badges.</p>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h3>What Our Users Say</h3>
+        <div class="testimonial">
+            "Thanks to SewaMitra, I found a skilled plumber in just minutes. Easy to use and very helpful!" – Sita,
+            Kathmandu
+        </div>
+        <div class="testimonial">
+            "I finally have a place to get job offers regularly. My work has become stable!" – Ramesh, Technician
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 SewaMitra. All rights reserved.
+    </footer>
+</body>
+
+</html>

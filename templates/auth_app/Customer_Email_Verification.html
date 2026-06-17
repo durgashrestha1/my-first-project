@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - Customer OTP - SewaMitra</title>
+    <link rel="stylesheet" href="{% static 'auth_app/Customer_Email_Verification.css' %}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-section">
+            <h1>Your trusted partner for hiring skilled technicians</h1>
+            <div class="logo-container">
+                <div class="logo">
+                <img src="{{ site_logo_url }}" alt="Site Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="inner-right">
+                <div class="Email">
+                    <img src="{% static 'Email_verification.png' %}" alt="Email Verification">
+                </div>
+
+                {% if not otp_sent %}
+                    <div class="text">
+                        Enter your registered email to receive a reset OTP.
+                    </div>
+                    <form method="POST" action="{% url 'customer_forgot_password_email' %}">
+                        {% csrf_token %}
+                        <input type="email" name="email" placeholder="Enter your email" required class="email-input">
+                        <button type="submit" class="send-otp-btn">Send OTP</button>
+                    </form>
+                {% else %}
+                    <p style="color: green; margin: 10px 0;">OTP sent to <strong>{{ email }}</strong>. Please enter it below to continue.</p>
+                    <form method="POST" action="{% url 'customer_reset_password_verify_otp' %}" id="otpForm">
+                        {% csrf_token %}
+                        <div class="otp-container">
+                            <input type="text" maxlength="1" class="otp-input" name="digit1" required />
+                            <input type="text" maxlength="1" class="otp-input" name="digit2" required />
+                            <input type="text" maxlength="1" class="otp-input" name="digit3" required />
+                            <input type="text" maxlength="1" class="otp-input" name="digit4" required />
+                            <input type="text" maxlength="1" class="otp-input" name="digit5" required />
+                            <input type="text" maxlength="1" class="otp-input" name="digit6" required />
+                        </div>
+                        <div class="verify-code">
+                            <button type="submit" class="Submit">Verify Code</button>
+                        </div>
+                    </form>
+                {% endif %}
+
+                {% if error %}
+                    <p style="color: red; margin-top: 10px;">{{ error }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <a href="{% url 'home' %}" class="footer-logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+
+            </a>
+            <span class="footer-text">Connecting you with trusted local technicians</span>
+        </div>
+    </footer>
+
+    <script>
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        document.querySelector('.footer-logo').addEventListener('click', function () {
+            window.location.href = '{% url "home" %}';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician OTP Verification - Sewamitra</title>
+    <link rel="stylesheet" href="{% static 'auth_app/Technician_OTP_Verification.css' %}">
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="left-section">
+            <h1>Get discovered. Get hired. Get working.</h1>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="{{ site_logo_url }}" alt="Site Logo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="inner-right">
+                <div class="check">OTP Verification</div>
+                <div class="OTP-photo">
+                    <img src="{% static 'OTP.png' %}" alt="OTP">
+                </div>
+
+                <div class="text">
+                    Please type the verification<br>
+                    code sent to your email
+                </div>
+
+                <form method="POST" action="{% url 'verify_technician_otp' %}" id="otpForm_technician">
+                    {% csrf_token %}
+                    <div class="otp-container">
+                        <input type="text" maxlength="1" class="otp-input" name="digit1" required />
+                        <input type="text" maxlength="1" class="otp-input" name="digit2" required />
+                        <input type="text" maxlength="1" class="otp-input" name="digit3" required />
+                        <input type="text" maxlength="1" class="otp-input" name="digit4" required />
+                        <input type="text" maxlength="1" class="otp-input" name="digit5" required />
+                        <input type="text" maxlength="1" class="otp-input" name="digit6" required />
+                    </div>
+
+                    <div class="verify-code">
+                        <button type="submit" class="Submit">Verify Code</button>
+                    </div>
+
+                    {% if error %}
+                    <p style="color: red; margin-top: 10px;">{{ error }}</p>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <a href="{% url 'Technician_registration' %}" class="footer-logo">
+                <img src="{{ site_logo_url }}" alt="Site Logo" />
+
+            </a>
+            <span class="footer-text">Get discovered. Get hired. Get working.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Autofocus first input
+        window.onload = function () {
+            document.querySelector('.otp-input').focus();
+        };
+
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Redirect logo to homepage using Django route
+        document.querySelector('.footer-logo').addEventListener('click', function () {
+            window.location.href = "{% url 'home' %}";
+        });
+    </script>
+</body>
+
+</html>

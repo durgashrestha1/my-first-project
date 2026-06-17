@@ -1,0 +1,77 @@
+{% load tz static %}
+{% now "Y-m-d" as today_date %}
+{% now "Y-m-d"|date:"Y-m-d"|add:"-1" as yesterday_date %}
+
+<style>
+    /* Chat bubble styling */
+    .chat-message {
+        margin: 5px 0;
+        display: flex;
+    }
+
+    .chat-message.sent {
+        justify-content: flex-end;
+    }
+
+    .chat-message.received {
+        justify-content: flex-start;
+    }
+
+    .chat-bubble {
+        max-width: 70%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background-color: #e1ffc7;
+        /* sent messages */
+        position: relative;
+        display: inline-block;
+    }
+
+    .chat-message.received .chat-bubble {
+        background-color: #f1f1f1;
+        /* received messages */
+    }
+
+    .chat-text {
+        font-size: 14px;
+        word-wrap: break-word;
+    }
+
+    .chat-time {
+        font-size: 11px;
+        color: #555;
+        text-align: right;
+        margin-top: 2px;
+    }
+
+    /* Optional: No messages placeholder */
+    .no-messages {
+        text-align: center;
+        color: #888;
+        margin-top: 20px;
+        font-style: italic;
+    }
+</style>
+
+{% for message in messages %}
+<div class="chat-message {% if message.sender == request.user %}sent{% else %}received{% endif %}">
+    <div class="chat-bubble">
+        <div class="chat-text">{{ message.content }}</div>
+        <div class="chat-time">
+            {% localtime on %}
+                {% with msg_date=message.timestamp|date:"Y-m-d" %}
+                    {% if msg_date == today_date %}
+                        {{ message.timestamp|time:"h:i A" }}
+                    {% elif msg_date == yesterday_date %}
+                        Yesterday, {{ message.timestamp|time:"h:i A" }}
+                    {% else %}
+                        {{ message.timestamp|date:"M d, h:i A" }}
+                    {% endif %}
+                {% endwith %}
+            {% endlocaltime %}
+        </div>
+    </div>
+</div>
+{% empty %}
+    <div class="no-messages">No messages yet. Say hi 👋</div>
+{% endfor %}

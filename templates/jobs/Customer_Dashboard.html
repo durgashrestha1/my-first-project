@@ -1,0 +1,688 @@
+{% load static %}
+<html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'jobs/Customers_Dashboard.css' %}" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            border-radius: 12px;
+            padding: 10px 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            transition: background 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background-color: #f3f9ff;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-photo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid #e1ecf9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .notification-content {
+            flex-grow: 1;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .notification-content strong {
+            color: #007bff;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .notification-content a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .notification-content a:hover {
+            text-decoration: underline;
+        }
+
+        .unread-count {
+            background: #007bff;
+            color: white;
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 12px;
+            margin-left: 10px;
+            font-weight: bold;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .mark-completed-btn button {
+            background-color: #007bff;
+            /* Main blue */
+            color: white;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+        }
+
+        .mark-completed-btn button:hover {
+            background-color: #0056b3;
+            /* Darker blue on hover */
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .mark-completed-btn button:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 6px rgba(0, 86, 179, 0.4);
+        }
+
+        .btn-payment-pending {
+            background-color: #FFD700;
+            /* bright yellow */
+            color: #000;
+            /* black text */
+            border: none;
+            cursor: not-allowed;
+            /* show disabled cursor */
+        }
+
+        .btn-payment-pending:hover {
+            background-color: #FFC107;
+            /* optional slightly darker on hover */
+        }
+
+        .profile-img,
+        .profile-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+        }
+
+        .profile-placeholder {
+            background-color: #cbd5e1;
+            /* gray circle */
+            display: inline-block;
+        }
+
+        .edit-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #0ea5e9;
+            border: none;
+            border-radius: 50%;
+            padding: 6px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .edit-btn i {
+            font-size: 14px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .upload-btn {
+            margin-top: 12px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #0ea5e9;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Profile image */
+        .profile-img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+
+        /* Circle placeholder */
+        .profile-placeholder {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Edit (camera) button overlay */
+        .edit-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #007bff;
+            border: none;
+            border-radius: 50%;
+            padding: 4px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .edit-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <header>
+        <div class="Logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </div>
+
+
+        <div class="dropdown-box">
+            <form method="get" action="{% url 'search_technicians' %}">
+                <div class="dropdown-box">
+                    <select name="skill" onchange="this.form.submit()">
+                        <option selected disabled>What type of technician do you need?</option>
+                        {% for skill in available_skills %}
+                        <option value="{{ skill.name }}">{{ skill.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+        </div>
+        </div>
+
+        <div class="header-icons">
+            <!-- Notification icon and dropdown -->
+            <div class="notification-wrapper">
+                <a href="#" class="notification-icon" id="notification-icon">
+                    <i class="fas fa-bell"></i>
+
+                    {% if unread_count > 0 %}
+                    <span class="badge" style="background-color: red; color: white; border-radius: 50%; padding: 3px 7px; font-size: 12px;
+                       position: absolute; top: 20px; right: 250px;">{{ unread_count }}</span>
+                    {% endif %}
+                </a>
+
+                <div class="notification-dropdown" id="notification-dropdown">
+
+                    {% if chat_notifications %}
+                    {% for note in chat_notifications %}
+                    <div class="notification-item">
+                        <img src="{{ note.profile_photo_url|default:'path/to/default-profile.png' }}"
+                            alt="Profile photo" class="profile-photo" />
+                        <div class="notification-content">
+                            <strong>{{ note.technician_name }}</strong> sent you a message.
+
+                            <a href="{% url 'view_technician_profile' technician_id=note.technician_id %}"
+                                class="view-profile-button">View
+                                Profile</a>
+                        </div>
+                        <span class="unread-count">{{ note.unread_count }}</span>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="notification-item">No new notifications</div>
+                    {% endif %}
+                </div>
+            </div>
+
+
+            <div class="chat-icon-wrapper" style="position: relative;">
+                <div class="chat-icon" onclick="toggleChatDropdown()" style="cursor: pointer;">
+                    <i class="fas fa-comments"></i>
+                    {% if unread_count > 0 %}
+                    <span class="badge" style="background-color: red; color: white; border-radius: 50%; padding: 3px 7px; font-size: 12px;
+                       position: absolute; top: -8px; right: -10px;">{{ unread_count }}</span>
+                    {% endif %}
+                </div>
+                <!-- Chat Dropdown Injected Here -->
+                <!-- {% include 'chat/customer_chat_list.html' %} -->
+            </div>
+
+        </div>
+        <div class="profile" style="position: relative; display: inline-block;">
+            {% if request.user.customer_profile and request.user.customer_profile.profile_photo %}
+            <!-- Show uploaded profile -->
+            <img src="{{ request.user.customer_profile.profile_photo.url }}" alt="Profile" class="profile-img">
+            {% else %}
+            <!-- Show circle placeholder -->
+            <div class="profile-placeholder"></div>
+            {% endif %}
+
+            <!-- Edit icon -->
+            <button class="edit-btn" onclick="openModal()">
+                <i class="fa fa-camera"></i>
+            </button>
+        </div>
+
+        <!-- Modal -->
+        <div id="profileModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Upload Profile Picture</h2>
+                <form method="post" enctype="multipart/form-data" action="{% url 'customer_create_profile' %}">
+                    {% csrf_token %}
+                    <input type="file" name="profile_photo" accept="image/*" required>
+                    <button type="submit" class="upload-btn">Upload</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <div class="Main-container">
+        <aside class="sidebar">
+            <p class="welcome-text">Welcome Back <br> <span>{{ customer_name }}</span></p>
+
+            <nav class="nav-links">
+                <a href="{% url 'Customer_Dashboard' %}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{% url 'customer_payment_history' %}" class="nav-item">
+                    <i class="fas fa-credit-card"></i> Payment History
+                </a>
+
+                <a href="{% url 'Customer_Activities' %}" class="nav-item"><i class="fas fa-clipboard-list"></i>
+                    Posted Jobs</a>
+
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+
+            <div class="job-stats">
+                <div class="stat-item total">
+                    <div class="stat-top">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Total Jobs Posted</span>
+                    </div>
+                    <div class="stat-count">{{ total_jobs_count }}</div>
+                </div>
+
+                <div class="stat-item active">
+                    <div class="stat-top">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Active Jobs</span>
+                    </div>
+                    <div class="stat-count">{{ active_jobs_count }}</div>
+                </div>
+
+
+                <div class="stat-item completed">
+                    <div class="stat-top">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Completed Jobs</span>
+                    </div>
+                    <div class="stat-count">{{ completed_jobs_count }}</div>
+                </div>
+        </aside>
+
+        <div class="Middle-container">
+            <div class="Middle-picture">
+                <img src="{% static 'Dashboard image.png' %}" alt="logo">
+            </div>
+
+            <div class="Ongoing-jobs">Ongoing Jobs</div>
+
+            <!-- Scrollable container starts -->
+            <div class="Ongoing-jobs-scroll">
+                {% if ongoing_jobs %}
+                {% for item in ongoing_jobs %}
+                <div class="job-card">
+                    <div class="texts" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div class="tech-info">
+                            <h4>{{ item.job.title }}</h4>
+                            <p>Worker hired: {{ item.technician.first_name|default:item.technician.username }}</p>
+                        </div>
+                        <div class="mark-completed-btn">
+                            {% if item.status == 'assigned' %}
+                            <form
+                                action="{% url 'mark_completed_job' job_id=item.job.id technician_id=item.technician.id %}"
+                                method="get" style="margin: 0;">
+                                <button type="submit" class="btn btn-primary">Mark as Completed</button>
+                            </form>
+                            {% elif item.status == 'payment_pending' %}
+                            <button class="btn-payment-pending" disabled>Payment Pending</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No ongoing jobs at the moment.</p>
+                {% endif %}
+            </div>
+            <!-- Scrollable container ends -->
+        </div>
+
+
+
+        <div class="Right-Cotainer">
+            <div class="Post-job">
+                <i class="fas fa-plus"></i>
+                <a href="{% url 'customer_post_job' %}"></i>
+                    Post a job</a>
+                <!-- <button class="job-post">Post a Job</button> -->
+            </div>
+            <div class="Right-last">
+                <div class="service-working">
+                    <p>How our service works</p>
+                </div>
+                <div class="image1">
+                    <img src="{% static 'Step1.png' %}" alt="step1">
+                </div>
+                <div class="image2">
+                    <img src="{% static 'Step2.png' %}" alt="step2">
+                </div>
+                <div class="image3">
+                    <img src="{% static 'Step 3.png' %}" alt="step3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatSidePanel" style=" 
+        position: absolute;      /* so it appears below header */ 
+        top: 50px;               /* adjust to sit below your dashboard header */ 
+        right: 10px;             /* small gap from right edge */ 
+        width: 650px;            /* increased width */ 
+        height: 450px;           /* reduced height */ 
+        background: white; 
+        border: 1px solid #ccc; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
+        overflow: hidden; 
+        transition: right 0.3s ease; 
+        z-index: 2000; 
+        display: none; 
+        flex-direction: row; 
+        border-radius: 6px; 
+    ">
+        <!-- Close button -->
+        <button id="closeChatPanel" style=" 
+            position: absolute; 
+            top: 5px; 
+            right: 5px; 
+            background: #f5f5f5; 
+            border: none; 
+            font-size: 18px; 
+            cursor: pointer; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            z-index: 2100; 
+        ">&times;</button>
+
+        <!-- Left panel: chat list -->
+        <div style="width: 45%; border-right:1px solid #ddd; overflow-y:auto;">
+            {% include 'chat/customer_chat_list.html' %}
+        </div>
+
+        <!-- Right panel: chat messages -->
+        <div id="chatPanelContent" style="flex:1; overflow-y:auto; display:flex; 
+    flex-direction:column;">
+            <p style="text-align:center; margin-top:20px;">Select a chat to view
+                messages</p>
+        </div>
+    </div>
+
+
+    <script>
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatIcon = document.querySelector('.chat-icon');
+            const panel = document.getElementById('chatSidePanel');
+            const chatListColumn = document.getElementById('chatListColumn');
+            const chatPanelContent = document.getElementById('chatPanelContent');
+
+            // Ensure panel is hidden initially 
+            panel.style.display = 'none';
+            panel.style.right = '-700px'; // hidden off-screen initially 
+
+            // Toggle panel and load technician list dynamically 
+            chatIcon.addEventListener('click', function () {
+                if (panel.style.display === 'flex') {
+                    // Hide panel 
+                    panel.style.right = '-700px';
+                    setTimeout(() => panel.style.display = 'none', 300); // wait for slide
+                    //removide out from here
+                } else {
+                    // Show panel 
+                    panel.style.display = 'flex';
+                    setTimeout(() => panel.style.right = '10px', 10); // trigger slide-in 
+
+                    // Fetch technician list via AJAX 
+                    fetch('/chat/list/ajax/')
+                        .then(res => res.text())
+                        .then(html => {
+                            chatListColumn.innerHTML = html;
+                        })
+                        .catch(err => console.error('Failed to load chat list:', err));
+                }
+            });
+
+            // Close button 
+            document.getElementById('closeChatPanel').addEventListener('click', function
+                () {
+                panel.style.right = '-700px';
+            });
+
+
+
+            // Click on technician to load chat messages 
+            document.addEventListener('click', function (e) {
+                const chatItem = e.target.closest('.open-chat-panel');
+                if (chatItem) {
+                    e.preventDefault();
+                    const chatroomId = chatItem.getAttribute('data-chatroom-id');
+                    if (!chatroomId) return;
+
+                    fetch(`/chat/room/${chatroomId}/ajax/`)
+                        .then(res => res.text())
+                        .then(html => {
+                            chatPanelContent.innerHTML = html;
+                            // scroll messages to bottom 
+                            const chatBox = document.getElementById('chat-box');
+                            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+                        })
+                        .catch(err => console.error('Failed to load chat:', err));
+                }
+            });
+
+            // AJAX submit for sending messages 
+            document.addEventListener('submit', function (e) {
+                if (e.target && e.target.id === 'chat-form') {
+                    e.preventDefault();
+                    const form = e.target;
+                    const roomId = form.dataset.roomId;
+                    const formData = new FormData(form);
+
+                    fetch(`/chat/room/${roomId}/send/`, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        credentials: 'same-origin'
+                    })
+                        .then(res => res.text())
+                        .then(html => {
+                            const chatBox = document.getElementById('chat-box');
+                            if (chatBox) {
+                                chatBox.innerHTML = html;
+                                chatBox.scrollTop = chatBox.scrollHeight;
+                            }
+                            form.reset();
+                        })
+                        .catch(err => console.error('Failed to send message:', err));
+                }
+            });
+
+        });
+    </script>
+
+</body>
+<script>
+
+    //Customer profile picture
+
+    function openModal() {
+        document.getElementById("profileModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("profileModal").style.display = "none";
+    }
+
+    // Close when clicking outside
+    window.onclick = function (event) {
+        const modal = document.getElementById("profileModal");
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const icon = document.getElementById('notification-icon');
+        const dropdown = document.getElementById('notification-dropdown');
+
+        // Hide dropdown initially
+        dropdown.style.display = 'none';
+
+        icon.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (dropdown.style.display === 'none') {
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        // Click outside closes dropdown
+        document.addEventListener('click', function () {
+            dropdown.style.display = 'none';
+        });
+
+        // Clicking inside dropdown doesn't close it
+        dropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+    });
+
+    document.querySelector('.footer-logo').addEventListener('click', function () {
+        window.location.href = 'index.html';
+    });
+
+    document.getElementById("user-name").textContent = fetchedUserName;
+
+    //Total job posted
+    const totalJobs = 12;
+    document.getElementById("total-jobs-count").textContent = totalJobs;
+
+    //Active Jobs
+    const activeJobs = 4;
+    document.getElementById("active-jobs-count").textContent = activeJobs;
+
+    //Completed Jobs
+    const CompletedJobs = 4;
+    document.getElementById("completed-jobs-count").textContent = CompletedJobs;
+
+    //Plumber needed
+    document.addEventListener('DOMContentLoaded', function () {
+        fetch('/api/get-worker-name?job=plumber') // Your API endpoint
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('workerName').textContent = data.name;
+            })
+            .catch(error => {
+                document.getElementById('workerName').textContent = "Unavailable";
+                console.error('Error fetching worker name:', error);
+            });
+    });
+
+
+
+</script>
+
+</html>

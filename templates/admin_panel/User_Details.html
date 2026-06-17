@@ -1,0 +1,265 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+    <link rel="stylesheet" href="{% static 'admin_panel/User_Details.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </div>
+        <div class="navbar">
+            <a href="{% url 'admin_settings' %}" class="Settings-icon">
+                <div class="settings-icon"><i class="fa-solid fa-gear"></i></div>
+            </a>
+            {% if admin_profile_picture %}
+            <img src="{{ admin_profile_picture }}" alt="Admin Profile" class="admin-profile-img">
+            {% else %}
+            <img src="{% static 'admin_panel/default_profile.png' %}" alt="Default Profile" class="admin-profile-img">
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Back Arrow -->
+    <a href="{% url 'admin_dashboard' %}" class="back-link">&#8592; Back to Dashboard</a>
+    <h1 style="text-align: center; margin-bottom: 30px;">User Details</h1>
+
+    <section id="system-summary" style="margin-bottom: 50px;">
+        <div class="stats-container" style="
+      display: flex; 
+      gap: 20px; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+      text-align: center;
+  ">
+            <div class="stat-box">
+                <h4>Total Customers</h4>
+                <div class="value">{{ total_customers }}</div>
+            </div>
+            <div class="stat-box">
+                <h4>Total Technicians</h4>
+                <div class="value">{{ total_technicians }}</div>
+            </div>
+            <div class="stat-box">
+                <h4>Active Subscriptions</h4>
+                <div class="value">{{ active_subscriptions }}</div>
+            </div>
+            <div class="stat-box">
+                <h4>Total Revenue</h4>
+                <div class="value">रू {{ total_revenue }}</div>
+            </div>
+        </div>
+    </section>
+  
+
+    <!-- CHARTS -->
+    <section id="charts" style="margin-bottom: 50px; text-align: center;">
+        <div class="charts-row" style="
+          display: flex; 
+          justify-content: center; 
+          align-items: center; 
+          gap: 40px; 
+          flex-wrap: wrap;
+      ">
+            <div class="chart-container">
+                <canvas id="usersPieChart" style="max-width: 250px; height: 250px;"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="revenueChart" style="max-width: 250px; height: 250px;"></canvas>
+            </div>
+        </div>
+    </section>
+   
+
+        <!-- Pass data_summary to JS -->
+        {{ data_summary|json_script:"summary-data" }}
+        <script>
+            const summaryData = JSON.parse(document.getElementById('summary-data').textContent);
+
+            // Users Pie Chart
+            const ctxUsers = document.getElementById('usersPieChart').getContext('2d');
+            new Chart(ctxUsers, {
+                type: 'pie',
+                data: {
+                    labels: ['Total Customers', 'Total Technicians', 'Active Subscriptions'],
+                    datasets: [{
+                        data: [summaryData.total_customers, summaryData.total_technicians, summaryData.active_subscriptions],
+                        backgroundColor: ['#4CAF50', '#2196F3', '#FF9800'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'System Overview' }
+                    }
+                }
+            });
+
+            // Revenue Doughnut Chart
+            const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctxRevenue, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Total Revenue (₹)'],
+                    datasets: [{
+                        data: [summaryData.total_revenue],
+                        backgroundColor: ['#9C27B0'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Revenue Overview' }
+                    }
+                }
+            });
+        </script>
+
+        <!-- Role Selector -->
+        <form method="get" class="selector-form">
+            <label for="role">Select Role:</label>
+            <select name="role" id="role" onchange="this.form.submit()">
+                <option value="">-- Select Role --</option>
+                <option value="customer" {% if is_customer %}selected{% endif %}>Customer</option>
+                <option value="technician" {% if is_technician %}selected{% endif %}>Technician</option>
+            </select>
+        </form>
+
+        <!-- Export Button -->
+        {% if selected_role %}
+        <form method="get" action="{% url 'export_users_to_excel' %}">
+            <input type="hidden" name="role" value="{{ selected_role }}">
+            <button type="submit" class="btn-export">Export {{ selected_role|capfirst }} to Excel</button>
+        </form>
+        {% endif %}
+
+        <!-- Customer Table -->
+        {% if selected_role == "customer" %}
+        <div class="card">
+            <h2>Registered Customers</h2>
+            {% if users %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Profile</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Jobs Posted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>
+                            {% if user.profile_photo %}
+                            <img class="profile-img" src="{{ user.profile_photo.url }}" alt="Profile">
+                            {% else %}
+                            <img class="profile-img" src="{% static 'images/default_profile.png' %}" alt="No Profile">
+                            {% endif %}
+                        </td>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ user.address }}</td>
+                        <td>{{ user.jobs_posted }}</td>
+                        <td class="action-buttons">
+                            <form method="post" action="{% url 'delete_customer' user.id %}"
+                                onsubmit="return confirm('Are you sure you want to delete this customer?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No customers found.</p>
+            {% endif %}
+        </div>
+
+        <!-- Technician Table -->
+        {% elif selected_role == "technician" %}
+        <div class="card">
+            <h2>Registered Technicians</h2>
+            {% if users %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Profile</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Skills</th>
+                        <th>Experience</th>
+                        <th>Current Location</th>
+                        <th>Preferred Location</th>
+                        <th>Applied Jobs</th>
+                        <th>Assigned Jobs</th>
+                        <th>Completed Jobs</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>
+                            {% if user.profile_photo %}
+                            <img class="profile-img" src="{{ user.profile_photo.url }}" alt="Profile">
+                            {% else %}
+                            <img class="profile-img" src="{% static 'images/default_profile.png' %}" alt="No Profile">
+                            {% endif %}
+                        </td>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ user.address }}</td>
+                        <td>
+                            {% for skill in user.skills.all %}
+                            {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                            {% empty %}-{% endfor %}
+                        </td>
+                        <td>{{ user.experience }}</td>
+                        <td>{{ user.current_location }}</td>
+                        <td>{{ user.preferred_location }}</td>
+                        <td>{{ user.applied_jobs_count|default:"0" }}</td>
+                        <td>{{ user.assigned_jobs_count|default:"0" }}</td>
+                        <td>{{ user.completed_jobs_count|default:"0" }}</td>
+                        <td class="action-buttons">
+                            <form method="post" action="{% url 'delete_technician' user.user.id %}"
+                                onsubmit="return confirm('Are you sure you want to delete this technician?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No technicians found.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+        <form method="get" action="{% url 'export_users_to_word' %}">
+            <button type="submit" class="btn-export">Export Full Report to Word</button>
+        </form>
+
+
+</body>
+
+</html>

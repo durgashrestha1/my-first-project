@@ -1,0 +1,107 @@
+/* Page-specific CSS for Technician Completed Jobs and Feedback */
+
+/* Jobs Grid */
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual Job Card */
+.job-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.job-card h3 {
+    font-size: 18px;
+    color: #111827;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.job-card p {
+    font-size: 14px;
+    color: #374151;
+    margin: 3px 0;
+    line-height: 1.4;
+}
+
+/* Customer info row */
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.customer-info img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+    object-fit: cover;
+}
+
+/* Job details with icons */
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #374151;
+    margin: 2px 0;
+}
+
+.detail i {
+    color: #3b82f6;
+    font-size: 15px;
+}
+
+/* Feedback Cards */
+.feedback-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 16px;
+}
+
+.feedback-card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.feedback-card:hover {
+    transform: translateY(-3px);
+}
+
+.feedback-card p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+/* Stars */
+.star-rating {
+    color: #fbbf24;
+    font-size: 16px;
+}
+
+.star-gray {
+    color: #d1d5db;
+    font-size: 16px;
+}

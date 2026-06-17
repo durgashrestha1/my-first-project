@@ -1,0 +1,81 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'chat/chat_room.css' %}">
+
+<div id="chat-widget-container" style="display: none;"> <!-- Hidden by default -->
+    <div class="chat-header">
+        <span>
+            Chat with {% if request.user == chatroom.technician %}
+            {{ chatroom.customer.get_full_name }}
+            {% else %}
+            {{ chatroom.technician.get_full_name }}
+            {% endif %}
+        </span>
+        <button id="close-chat">&times;</button>
+    </div>
+
+    <div class="chat-messages" id="chat-box">
+        {% for message in messages %}
+        <div class="{% if message.sender == request.user %}chat-message sent{% 
+else %}chat-message received{% endif %}">
+            <div class="chat-bubble">
+                <p>{{ message.content }}</p>
+                <span class="timestamp">{{ message.timestamp|date:"M d, H:i"
+                    }}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p class="no-message">No messages yet.</p>
+        {% endfor %}
+    </div>
+
+    <form method="post" id="chat-form" data-room-id="{{ chatroom.id }}">
+        {% csrf_token %}
+        <input type="hidden" name="job_id" value="{{ job.id }}"> <!-- Add this line -->
+        <input type="text" name="message" placeholder="Type your message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Open chat box when called from customer_chat_list 
+        window.openChatBox = function (chatroomId) {
+            // Fetch chat HTML via AJAX 
+            fetch(`/chat/room/${chatroomId}/ajax/`)
+                .then(response => response.text())
+                .then(html => {
+                    document.querySelector("#chat-widget-container").innerHTML =
+                        html;
+                    document.querySelector("#chat-widget-container").style.display =
+                        "block";
+                });
+        };
+
+        // Close chat box 
+        document.addEventListener("click", function (e) {
+            if (e.target.id === "close-chat") {
+                document.querySelector("#chat-widget-container").style.display =
+                    "none";
+            }
+        });
+
+        // Send message via AJAX 
+        document.addEventListener("submit", function (e) {
+            if (e.target.id === "chat-form") {
+                e.preventDefault();
+                let form = e.target;
+                let data = new FormData(form);
+                fetch(`/chat/room/${form.dataset.roomId}/send/`, {
+                    method: "POST",
+                    body: data
+                })
+                    .then(response => response.text())
+                    .then(html => {
+                        document.querySelector("#chat-box").innerHTML = html;
+                        form.reset();
+                    });
+            }
+        });
+    }); 
+</script>

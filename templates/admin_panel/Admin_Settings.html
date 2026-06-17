@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Settings Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="{% static 'admin_panel/Admin_Settings.css' %}">
+    <style>
+        /* Profile display beside Settings */
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .current-profile-display img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #007bff;
+            object-fit: cover;
+        }
+
+        .Middle-container h1 {
+            margin: 0;
+        }
+
+        /* Optional styling for upload forms */
+        .upload-section,
+        .profile-upload-section {
+            margin-bottom: 25px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .upload-box,
+        .profile-upload-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .browse-btn,
+        .profile-btn {
+            padding: 8px 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .browse-btn:hover,
+        .profile-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .profile-display-container {
+            float: right;
+            /* aligns it to the right of the heading */
+            width: 120px;
+            height: 120px;
+            text-align: center;
+        }
+
+        .profile-display-container img.profile-display {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+
+
+        </div>
+        <div class="navbar">
+            <div class="settings-icon"><i class="fa-solid fa-gear"></i></div>
+        </div>
+    </header>
+
+    <div class="Main-container">
+        <div class="Left-container">
+            <h3>Admin Panel</h3>
+
+            <a href="{% url 'admin_dashboard' %}" class="sidebar-item">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+
+            <a href="{% url 'view_technician_subscriptions' %}" class="sidebar-item">
+                <i class="fas fa-credit-card"></i> View Technician Subscriptions
+            </a>
+
+            <a href="{% url 'user_details' %}" class="sidebar-item">
+                <i class="fas fa-users"></i> User Details
+            </a>
+
+            <a href="{% url 'admin_logout' %}" class="sidebar-item">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <div class="Middle-container">
+            <div class="settings-header">
+                <h1>Settings</h1>
+                <div class="profile-display-container">
+                    {% if profile and profile.picture %}
+                    <img src="{{ profile.picture.url }}" alt="Admin Profile" class="profile-display">
+                    {% else %}
+                    <p>No profile picture uploaded</p>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% if messages %}
+            <div id="message-container" style="position: relative; margin-bottom: 20px;">
+                {% for message in messages %}
+                <div class="alert {{ message.tags }}"
+                    style="background-color: #d1e7dd; color: #0f5132; padding: 10px 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="settings-content">
+
+
+                <!-- Form for Logo Upload -->
+                <form method="post" action="{% url 'upload_logo' %}" enctype="multipart/form-data"
+                    class="upload-section">
+                    {% csrf_token %}
+                    <div class="upload-box">
+                        <h2>Change Logo</h2>
+                        <p><strong>Upload a photo</strong></p>
+
+                        <!-- Custom File Input -->
+                        <label for="logo-file" class="browse-btn">Choose File</label>
+                        <input type="file" id="logo-file" name="logo" accept="image/*" required>
+
+                        <button type="submit" class="browse-btn">Upload Logo</button>
+                    </div>
+                </form>
+
+                <!-- Form for Profile Picture Upload -->
+                <form method="post" action="{% url 'upload_profile_picture' %}" enctype="multipart/form-data"
+                    class="profile-upload-section">
+                    {% csrf_token %}
+                    <div class="profile-upload-box">
+                        <h2>Change Profile Picture</h2>
+                        <p><strong>Upload a photo</strong></p>
+
+                        <!-- Custom File Input -->
+                        <label for="profile-file" class="profile-btn">Choose File</label>
+                        <input type="file" id="profile-file" name="profile_picture" accept="image/*" required>
+
+                        <button type="submit" class="profile-btn">Upload Profile</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    setTimeout(function () {
+        const msgContainer = document.getElementById('message-container');
+        if (msgContainer) {
+            msgContainer.style.transition = "opacity 1s ease";
+            msgContainer.style.opacity = '0';
+            setTimeout(() => msgContainer.style.display = 'none', 1000);
+        }
+    }, 3000);
+</script>
+
+</html>

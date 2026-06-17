@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sewamitra - Create Your Profile</title>
+  <link rel="stylesheet" href="{% static 'jobs/Technician_Create_Profiles.css' %}" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left-section">
+      <div class="branding">
+        <p class="tagline-top">Get discovered. Get hired. Get working.</p>
+
+        <div class="logo-container">
+          <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-left">
+            <a href="{% url 'technician_dashboard' %}" class="footer-logo">
+              <img src="{% static 'Logo.png' %}" alt="Logo" />
+            </a>
+            <span class="footer-text">Get discovered. Get hired. Get working.</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+    {% if messages %} {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %} {% endif %}
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="form-header">
+        <a href="newtechnician.css" class="back-btn" aria-label="Go back">
+          <i class="fa fa-angle-left"></i>
+        </a>
+        <h2>Create Your Profile</h2>
+        <p class="form-subtitle">Create your profile to get working</p>
+      </div>
+
+      <form class="profile-form" method="POST" action="{% url 'technician_create_profile' %}"
+        enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Readonly Pre-Filled Fields -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full_name">Full Name <span class="required">*</span></label>
+            <input type="text" id="full_name" name="full_name" value="{{ full_name }}" readonly />
+          </div>
+          <div class="form-group">
+            <label for="email">Email<span class="required">*</span></label>
+            <input type="email" id="email" name="email" value="{{ email }}" readonly />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" value="{{ phone }}" readonly />
+          </div>
+          <div class="form-group">
+            <label for="address">Address <span class="required">*</span></label>
+            <input type="text" id="address" name="address" value="{{ address }}" readonly />
+          </div>
+        </div>
+
+        <!-- Editable Fields -->
+        <div class="form-row">
+          <!-- Load select2 CSS -->
+          <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+          <div class="form-group">
+            <label for="skills">Skills <span class="required">*</span></label>
+            <select id="skills" name="skills" multiple="multiple" class="form-control" style="width: 100%">
+              {% for skill in available_skills %}
+              <option value="{{ skill.name }}">{{ skill.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Load jQuery and select2 JS (only once in your template) -->
+          <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+          <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+          <!-- Initialize select2 -->
+          <script>
+            $(document).ready(function () {
+              $("#skills").select2({
+                placeholder: "Select your skills",
+                allowClear: true,
+              });
+            });
+          </script>
+
+          <div class="form-group">
+            <label for="experience">Experience<span class="required">*</span></label>
+            <input type="text" id="experience" name="experience" placeholder="Enter your experience" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="current_location">Current location <span class="required">*</span></label>
+            <input type="text" id="current_location" name="current_location" placeholder="Enter your current location"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label for="preferred_location">Preferred location <span class="required">*</span></label>
+            <input type="text" id="preferred_location" name="preferred_location"
+              placeholder="Confirm your preferred location" required />
+          </div>
+        </div>
+
+        <!-- Upload -->
+        <div class="upload-section">
+          <div class="upload-area">
+            <p class="upload-title">Upload a profile photo</p>
+            <p class="upload-subtitle">Drag and drop or browse</p>
+            <input type="file" name="profile_photo" accept="image/*" id="profilePhoto" style="display: none" required />
+            <button type="button" class="browse-btn">Browse</button>
+          </div>
+        </div>
+
+        <button type="submit" class="create-profile-btn">
+          Create Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✅ FIXED JavaScript IDs -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector(".profile-form");
+      const browseBtn = document.querySelector(".browse-btn");
+      const profilePhoto = document.querySelector("#profilePhoto");
+
+      // Browse photo
+      browseBtn.addEventListener("click", () => {
+        profilePhoto.click();
+      });
+
+      profilePhoto.addEventListener("change", () => {
+        if (profilePhoto.files.length > 0) {
+          browseBtn.textContent =
+            "File Selected: " + profilePhoto.files[0].name;
+        } else {
+          browseBtn.textContent = "Browse";
+        }
+      });
+
+      // JavaScript form validation (optional - browser already does it)
+      form.addEventListener("submit", function (e) {
+        const requiredFields = [
+          "full_name",
+          "email",
+          "phone",
+          "address",
+          "skills",
+          "experience",
+          "current_location",
+          "preferred_location",
+        ];
+
+        for (const id of requiredFields) {
+          const input = document.getElementById(id);
+          if (!input || !input.value.trim()) {
+            alert(`Please fill out the ${id.replace(/_/g, " ")} field.`);
+            input.focus();
+            e.preventDefault();
+            return;
+          }
+        }
+
+        if (profilePhoto.files.length === 0) {
+          alert("Please upload a profile photo.");
+          e.preventDefault();
+          return;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

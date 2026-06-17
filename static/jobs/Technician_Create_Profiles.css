@@ -1,0 +1,262 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Section */
+.left-section {
+    flex: 1;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* center content vertically */
+    align-items: center;
+    padding: 40px 30px;
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+    text-align: center;
+    position: relative;
+    /* so footer can be absolutely placed */
+}
+
+/* Tagline at top */
+.tagline-top {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+logo-container {
+    margin: 20px 0;
+}
+
+.logo img {
+    width: 260px;
+    /* bigger logo */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-logo img {
+    width: 45px;
+    height: 45px;
+}
+
+.footer-text {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* Right Section */
+.right-section {
+    flex: 2;
+    background: #fff;
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* push content towards top */
+    border-radius: 20px;
+    margin: 30px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    margin-top: -20px;
+    /* pull form slightly up */
+}
+
+.form-header {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2575fc;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    font-size: 15px;
+    color: #666;
+}
+
+.back-btn {
+    color: #2575fc;
+    text-decoration: none;
+    font-size: 22px;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.back-btn:hover {
+    transform: translateX(-4px);
+}
+
+/* Form */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #444;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2575fc;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+    outline: none;
+}
+
+/* Upload Section */
+.upload-section {
+    text-align: center;
+}
+
+.upload-area {
+    border: 2px dashed #ccc;
+    padding: 40px 20px;
+    border-radius: 14px;
+    background: #f9fafb;
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    border-color: #2575fc;
+    background: #eef4ff;
+}
+
+.upload-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.upload-subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.browse-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+.browse-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Submit Button */
+.create-profile-btn {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    border: none;
+    padding: 14px 20px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s, opacity 0.3s, box-shadow 0.2s;
+}
+
+.create-profile-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+    box-shadow: 0 6px 14px rgba(37, 117, 252, 0.25);
+}
+
+/* Alerts */
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #e6f9ef;
+    color: #28a745;
+}
+
+.alert-error {
+    background: #fde2e1;
+    color: #dc3545;
+}
+
+.alert-warning {
+    background: #fff4e6;
+    color: #e67e22;
+}

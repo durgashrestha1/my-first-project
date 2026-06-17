@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technician Subscription Requests</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'admin_panel/View_Technician_subscription.css' %}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+
+
+        </div>
+        <div class="navbar">
+            <a href="{% url 'admin_settings' %}" class="Settings-icon">
+                <div class="settings-icon"><i class="fa-solid fa-gear"></i></div>
+            </a>
+            {% if admin_profile_picture %}
+            <img src="{{ admin_profile_picture }}" alt="Admin Profile" class="admin-profile-img">
+            {% else %}
+            <img src="{% static 'admin_panel/default_profile.png' %}" alt="Default Profile" class="admin-profile-img">
+            {% endif %}
+
+        </div>
+    </header>
+
+    <div class="Main-container">
+        <div class="Left-container">
+            <h3>Admin Panel</h3>
+        
+            <a href="{% url 'admin_dashboard' %}" class="sidebar-item">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+        
+            <a href="{% url 'view_technician_subscriptions' %}" class="sidebar-item">
+                <i class="fas fa-credit-card"></i> View Technician Subscriptions
+            </a>
+        
+            <a href="{% url 'user_details' %}" class="sidebar-item">
+                <i class="fas fa-users"></i> User Details
+            </a>
+        
+            <a href="{% url 'admin_logout' %}" class="sidebar-item">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- <div class="Left-container">
+            <h3>Admin Panel</h3>
+            <div class="Dashboard">
+                <a href="{% url 'admin_dashboard' %}" class="dashboard-btn">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <div class="Payment-history">
+                    <i class="fas fa-credit-card"></i>
+                    <a href="{% url 'view_technician_subscriptions' %}" class="payment">View Technician
+                        Subscriptions</a>
+                </div>
+
+                <div class="User-Details">
+                    <i class="fas fa-home"></i>
+                    <a href="{% url 'user_details' %}" class="details">User Details</a>
+                </div>
+
+                <a href="{% url 'admin_logout' %}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div> -->
+
+        <div class="Middle-container">
+            <h1>Technician Subscription Requests</h1>
+
+            <div class="technician-grid">
+                {% for item in subscription_data %}
+                <div class="technician-card">
+                    <div class="technician-photo">
+                        {% if item.profile and item.profile.profile_photo %}
+                        <img src="{{ item.profile.profile_photo.url }}" alt="Technician Photo">
+                        {% else %}
+                        <div class="photo-placeholder"></div>
+                        {% endif %}
+                    </div>
+
+                    <div class="technician-info">
+                        <h4>{{ item.subscription.technician.get_full_name }}</h4>
+                        <p><strong>Months:</strong> {{ item.subscription.months }}</p>
+                        <p><strong>Total:</strong> Rs. {{ item.subscription.total_amount }}</p>
+                        <p><strong>Status:</strong>
+                            {% if item.subscription.is_verified %}
+                            <span style="color: green;">Verified</span>
+                            {% else %}
+                            <span style="color: orange;">Pending</span>
+                            {% endif %}
+                        </p>
+
+                        <p><strong>Uploaded Voucher:</strong></p>
+                        {% if item.subscription.voucher_image %}
+                        <img src="{{ item.subscription.voucher_image.url }}" alt="Voucher Image"
+                            style="width: 100%; max-height: 200px; object-fit: contain;">
+                        {% else %}
+                        <p>No voucher uploaded.</p>
+                        {% endif %}
+
+                        {% if not item.subscription.is_verified %}
+                        <form method="POST" action="{% url 'verify_voucher' item.subscription.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="verify-btn">Verify</button>
+                        </form>
+                        {% else %}
+                        <p style="margin-top: 10px;"><em>This subscription has already been verified.</em></p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <p>No subscription requests available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

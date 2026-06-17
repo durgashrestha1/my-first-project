@@ -1,0 +1,156 @@
+/* Technician_Take_Subscription.css */
+
+/* Payment Section Card */
+.payment-section {
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    max-width: 750px;
+    margin: 2rem auto;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.payment-section:hover {
+    transform: translateY(-4px);
+}
+
+/* Heading */
+.payment-section h2 {
+    color: #007bff;
+    margin-bottom: 1.8rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* Form rows */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+/* Form groups */
+.form-group {
+    flex: 1;
+    min-width: 200px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* Input fields */
+.form-group input,
+.form-group select,
+input[type="file"] {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    font-size: 0.95rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* File input styling */
+input[type="file"] {
+    border: 1px dashed #aaa;
+    background: #fdfdfd;
+    cursor: pointer;
+    padding: 0.6rem;
+}
+
+input[type="file"]:hover {
+    border-color: #007bff;
+}
+
+/* Submit button */
+.submit-btn {
+    margin-top: 1.5rem;
+}
+
+.submit-btn .submit {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn .submit:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Note text */
+.note {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    font-style: italic;
+}
+
+/* Modal improvements */
+.modal-content {
+    background: green;
+    padding: 2rem;
+    border-radius: 14px;
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: #444;
+}
+
+.upgrade-now-btn {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.upgrade-now-btn:hover {
+    background: #1e7e34;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+}

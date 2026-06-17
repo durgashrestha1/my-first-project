@@ -1,0 +1,71 @@
+{% extends 'jobs/base.html' %}
+{% load static %}
+
+{% block title %}Technician Feedback & Ratings{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'jobs/View_Technician_Feedback.css' %}" />
+<style>
+    /* Page-specific styles */
+    .feedback-list {
+        margin-top: 20px;
+    }
+
+    .feedback-card {
+        border: 1px solid #ddd;
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .feedback-card p {
+        margin: 5px 0;
+    }
+
+    .star-rating {
+        color: gold;
+    }
+
+    .star-gray {
+        color: #ccc;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Content -->
+<div class="dashboard">
+    <!-- Stats Cards are already included in base.html -->
+
+    <!-- Feedback Section -->
+    <h1>Feedback and Ratings</h1>
+    <p><strong>Average Rating:</strong> {{ average_rating }} / 5</p>
+
+    <div class="feedback-list">
+        {% if feedback_list %}
+        {% for feedback in feedback_list %}
+        <div class="feedback-card">
+            <p><strong>Customer:</strong> Customer</p>
+            <p><strong>Job:</strong> {{ feedback.job_interest.job.title }}</p>
+            <p><strong>Rating:</strong>
+                {% for i in "12345" %}
+                {% if forloop.counter <= feedback.rating %} <span class="star-rating">★</span>
+                    {% else %}
+                    <span class="star-gray">☆</span>
+                    {% endif %}
+                    {% endfor %}
+            </p>
+            <p><strong>Feedback:</strong> {{ feedback.feedback_text }}</p>
+            <p><em>Date: {{ feedback.feedback_date|date:"F j, Y, g:i a" }}</em></p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No feedback available yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,411 @@
+{% load static %}
+<html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Mark as Completed Job</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'jobs/Customer_Mark_Completed_Jobs.css' %}">
+    <style>
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            border-radius: 12px;
+            padding: 10px 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            transition: background 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            background-color: #f3f9ff;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-photo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid #e1ecf9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .notification-content {
+            flex-grow: 1;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .notification-content strong {
+            color: #007bff;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .notification-content a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .notification-content a:hover {
+            text-decoration: underline;
+        }
+
+        .unread-count {
+            background: #007bff;
+            color: white;
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 12px;
+            margin-left: 10px;
+            font-weight: bold;
+            min-width: 24px;
+            text-align: center;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <header>
+        <div class="Logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </div>
+
+
+        <div class="dropdown-box">
+            <form method="get" action="{% url 'search_technicians' %}">
+                <div class="dropdown-box">
+                    <select name="skill" onchange="this.form.submit()">
+                        <option selected disabled>What type of technician do you need?</option>
+                        {% for skill in available_skills %}
+                        <option value="{{ skill.name }}">{{ skill.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+        </div>
+        </div>
+        <div class="header-icons">
+            <div class="profile">
+                {% if customer_profile_picture %}
+                <img src="{{ customer_profile_picture.url }}" alt="Profile">
+                {% else %}
+                <div class="profile-placeholder"></div>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <div class="header-icons">
+
+        <!-- Notification icon and dropdown -->
+        <div class="notification-wrapper">
+
+            <div class="notification-dropdown" id="notification-dropdown">
+
+                {% if chat_notifications %}
+                {% for note in chat_notifications %}
+                <div class="notification-item">
+                    <img src="{{ note.profile_photo_url|default:'path/to/default-profile.png' }}" alt="Profile photo"
+                        class="profile-photo" />
+                    <div class="notification-content">
+                        <strong>{{ note.technician_name }}</strong> sent you a message.
+                        <a href="{% url 'chat_room' note.chatroom_id %}">Open Chat</a> |
+                        <a href="{% url 'view_technician_profile' technician_id=note.technician_id %}"
+                            class="view-profile-button">View
+                            Profile</a>
+
+
+                        <!-- <a href="{{ note.view_profile_url }}">View Profile</a> -->
+                    </div>
+                    <span class="unread-count">{{ note.unread_count }}</span>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="notification-item">No new notifications</div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    </header>
+    <div class="Main-container">
+        <aside class="sidebar">
+            <p class="welcome-text">Welcome Back <br> <span>{{ customer_name }}</span></p>
+
+            <nav class="nav-links">
+                <a href="{% url 'Customer_Dashboard' %}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{% url 'customer_payment_history' %}" class="nav-item">
+                    <i class="fas fa-credit-card"></i> Payment History
+                </a>
+                <a href="{% url 'Customer_Activities' %}" class="nav-item"><i class="fas fa-clipboard-list"></i>
+                    Posted Jobs</a>
+
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+
+            <div class="job-stats">
+                <div class="stat-item total">
+                    <div class="stat-top">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Total Jobs Posted</span>
+                    </div>
+                    <div class="stat-count">{{ total_jobs_count }}</div>
+                </div>
+
+                <div class="stat-item active">
+                    <div class="stat-top">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Active Jobs</span>
+                    </div>
+                    <div class="stat-count">2</div>
+                </div>
+
+                <div class="stat-item completed">
+                    <div class="stat-top">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Completed Jobs</span>
+                    </div>
+                    <div class="stat-count">3</div>
+                </div>
+            </div>
+
+        </aside>
+        <div class="Middle-container">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <p>Payment to: <strong>
+                        {% if technician.user %}
+                        {{ technician.user.get_full_name }}
+                        {% else %}
+                        {{ technician.full_name|default:technician.first_name|default:"Unknown Technician" }}
+                        {% endif %}
+                    </strong></p>
+
+                <div class="payment-details" style="margin-top: 20px; max-width: 500px;">
+
+                    <!-- Row for Account Number & Amount -->
+                    <div class="form-row">
+                        <div style="flex: 1;">
+                            <label for="account-number">Account Number</label>
+                            <input type="text" id="account-number" name="account_number"
+                                placeholder="Enter account number" />
+                        </div>
+
+                        <div style="flex: 1;">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" name="amount" placeholder="Enter amount" />
+                        </div>
+                    </div>
+
+                    <!-- Upload Voucher with border -->
+                    <label for="voucher-upload" style="font-weight:bold;">Upload Voucher</label>
+                    <div class="file-upload">
+                        <input type="file" id="voucher-upload" name="voucher" />
+                    </div>
+                </div>
+
+                <!-- Feedback and Rating Section -->
+                <div class="feedback-rating" style="margin-top: 40px; max-width: 500px;">
+                    <h3>Feedback and Rating</h3>
+                    <p style="font-size: 12px; color: gray; margin-top: -10px;">Note: Your identity will not be provided
+                        to the
+                        service provider</p>
+
+                    <label for="rating" style="font-weight: bold;">Rating:</label>
+                    <div id="star-rating" style="font-size: 24px; color: #ccc; cursor: pointer;">
+                        <span data-value="1">&#9733;</span>
+                        <span data-value="2">&#9733;</span>
+                        <span data-value="3">&#9733;</span>
+                        <span data-value="4">&#9733;</span>
+                        <span data-value="5">&#9733;</span>
+                    </div>
+                    <input type="hidden" name="rating" id="rating" value="0" />
+
+                    <label for="feedback" style="font-weight: bold;">Feedback:</label>
+                    <textarea id="feedback" name="feedback" rows="4"
+                        placeholder="Write your feedback here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+
+           
+        </div>
+        <div class="Right-Cotainer">
+            <div class="Post-job">
+                <i class="fas fa-plus"></i>
+                <a href="{% url 'customer_post_job' %}"></i>
+                    Post a job</a>
+                <!-- <button class="job-post">Post a Job</button> -->
+            </div>
+            <div class="Right-last">
+                <div class="service-working">
+                    <p>How our service works</p>
+                </div>
+                <div class="image1">
+                    <img src="{% static 'Step1.png' %}" alt="step1">
+                </div>
+                <div class="image2">
+                    <img src="{% static 'Step2.png' %}" alt="step2">
+                </div>
+                <div class="image3">
+                    <img src="{% static 'Step 3.png' %}" alt="step3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    {% if messages %}
+    <div id="message-container" style="position: fixed; top: 10px; right: 10px; z-index: 10000;">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}"
+            style="background-color: #d1e7dd; color: #0f5132; padding: 10px 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 10px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+</body>
+<script>
+
+    const stars = document.querySelectorAll('#star-rating span');
+    const ratingInput = document.getElementById('rating');
+
+    stars.forEach(star => {
+        star.addEventListener('click', () => {
+            const rating = star.getAttribute('data-value');
+            ratingInput.value = rating;
+
+            // Reset colors
+            stars.forEach(s => s.style.color = '#ccc');
+            // Highlight selected stars
+            for (let i = 0; i < rating; i++) {
+                stars[i].style.color = '#FFD700'; // gold color
+            }
+        });
+    });
+
+    setTimeout(function () {
+        const msgContainer = document.getElementById('message-container');
+        if (msgContainer) {
+            msgContainer.style.transition = "opacity 1s ease";
+            msgContainer.style.opacity = '0';
+            setTimeout(() => msgContainer.style.display = 'none', 1000);
+        }
+    }, 5000);
+
+    function toggleChatDropdown() {
+        const dropdown = document.querySelector('.chat-dropdown-container');
+        dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+    }
+    document.addEventListener('click', function (event) {
+        const chatIcon = document.querySelector('.chat-icon-wrapper');
+        const dropdown = document.querySelector('.chat-dropdown-container');
+
+        if (!chatIcon.contains(event.target)) {
+            dropdown.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const icon = document.getElementById('notification-icon');
+        const dropdown = document.getElementById('notification-dropdown');
+
+        // Hide dropdown initially
+        dropdown.style.display = 'none';
+
+        icon.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (dropdown.style.display === 'none') {
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        // Click outside closes dropdown
+        document.addEventListener('click', function () {
+            dropdown.style.display = 'none';
+        });
+
+        // Clicking inside dropdown doesn't close it
+        dropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+    });
+
+    document.querySelector('.footer-logo').addEventListener('click', function () {
+        window.location.href = 'index.html';
+    });
+
+    document.getElementById("user-name").textContent = fetchedUserName;
+
+    //Total job posted
+    const totalJobs = 12;
+    document.getElementById("total-jobs-count").textContent = totalJobs;
+
+    //Active Jobs
+    const activeJobs = 4;
+    document.getElementById("active-jobs-count").textContent = activeJobs;
+
+    //Completed Jobs
+    const CompletedJobs = 4;
+    document.getElementById("completed-jobs-count").textContent = CompletedJobs;
+
+    //Plumber needed
+    document.addEventListener('DOMContentLoaded', function () {
+        fetch('/api/get-worker-name?job=plumber') // Your API endpoint
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('workerName').textContent = data.name;
+            })
+            .catch(error => {
+                document.getElementById('workerName').textContent = "Unavailable";
+                console.error('Error fetching worker name:', error);
+            });
+    });
+
+
+
+</script>
+
+</html>

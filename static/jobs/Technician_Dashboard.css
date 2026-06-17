@@ -1,0 +1,432 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.search-bar input {
+    width: 700px;
+    max-width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.message-icon {
+    font-size: 20px;
+    color: #555;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    object-fit: cover;
+}
+
+/* Layout */
+.content {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#user-name {
+    font-weight: 600;
+    color: #111;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.status.registered {
+    background: #e6f9ef;
+    color: #28a745;
+}
+
+.status.free {
+    background: #fff4e6;
+    color: #e67e22;
+}
+
+.side-bar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.side-bar-buttons .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: #f9fafb;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.side-bar-buttons .menu-item:hover {
+    background: #007bff;
+    color: #fff;
+    transform: translateX(5px);
+}
+
+.side-bar-buttons .menu-item i {
+    color: inherit;
+}
+
+/* Dashboard */
+.dashboard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Stats */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+}
+
+.document-icon {
+    background: #16A34A;
+}
+
+.check-icon {
+    background: #0ea5e9;
+}
+
+.thumbs-icon {
+    background: #f59e0b;
+}
+
+.star-icon {
+    background: #ef4444;
+}
+
+.stat-info p {
+    font-size: 14px;
+    color: #666;
+}
+
+.stat-info h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Subscription */
+.subscription-status {
+
+    /* pushes it to the bottom */
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #130101;
+}
+
+.subscription-status .active {
+    background: #28a745;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.subscription-status {
+
+    /* stick it to the bottom of sidebar */
+    padding: 15px;
+    background-color: #dc3545;
+    /* red background */
+    color: #fff;
+    /* white text */
+    text-align: center;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.subscription-status h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.subscription-status .upgrade-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: #fff;
+    color: #dc3545;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.subscription-status .upgrade-btn:hover {
+    background: #b02a37;
+    /* darker red */
+    color: #fff;
+}
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: linear-gradient(to right, #28a745, #218838);
+    /* green gradient like job success */
+    color: #fff;
+    font-weight: 600;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+.toast-info {
+    background: linear-gradient(to right, #17a2b8, #138496);
+}
+
+.toast-warning {
+    background: linear-gradient(to right, #ffc107, #e0a800);
+    color: #000;
+}
+
+.toast-error {
+    background: linear-gradient(to right, #dc3545, #c82333);
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeout {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Jobs Section */
+.jobs-section h2 {
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+}
+
+.job-card h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #007bff;
+}
+
+.apply-job-btn,
+.take-subscription-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply-job-btn:hover,
+.take-subscription-btn:hover {
+    background: #0056b3;
+}
+
+.apply-job-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.upgrade-now-btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upgrade-now-btn:hover {
+    background: #0056b3;
+}

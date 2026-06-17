@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f4f6f9, #eef2f7);
+    color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 12px 12px;
+}
+
+.logo img {
+    height: 50px;
+    width: 50px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.settings-icon i {
+    font-size: 20px;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.settings-icon i:hover {
+    transform: rotate(90deg);
+}
+
+/* Profile Image */
+.admin-profile-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.admin-profile-img:hover {
+    transform: scale(1.08);
+}
+
+/* ================= MAIN LAYOUT ================= */
+.Main-container {
+    display: flex;
+    padding: 25px;
+    gap: 25px;
+}
+
+/* Sidebar */
+.Left-container {
+    background: #fff;
+    flex: 0 1 280px;
+    border-radius: 16px;
+    padding: 30px 22px;
+    min-height: 650px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 20px;
+}
+
+.Left-container h3 {
+    margin-bottom: 35px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #444;
+}
+
+/* Sidebar links */
+.Dashboard,
+.Payment-history,
+.User-Details,
+.logout-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.Dashboard:hover,
+.Payment-history:hover,
+.User-Details:hover,
+.logout-container:hover {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    transform: translateX(5px);
+}
+
+.Dashboard:hover i,
+.Payment-history:hover i,
+.User-Details:hover i,
+.logout-container:hover i,
+.Dashboard:hover .dashboard-btn,
+.Payment-history:hover .payment,
+.User-Details:hover .details,
+.logout-container:hover .logout-btn {
+    color: #fff;
+}
+
+/* Sidebar icons */
+.Dashboard i,
+.Payment-history i,
+.User-Details i,
+.logout-container i {
+    font-size: 18px;
+    color: #6a11cb;
+    /* Purple icons */
+    transition: color 0.3s ease;
+}
+
+/* Sidebar text */
+.dashboard-btn,
+.payment,
+.details,
+.logout-btn {
+    all: unset;
+    font-size: 16px;
+    color: #555;
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* ================= MIDDLE CONTENT ================= */
+.Middle-container {
+    flex: 1;
+    min-width: 300px;
+    padding: 25px 35px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.Middle-container h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #222;
+    font-weight: 700;
+}
+
+/* ================= STATS CARDS ================= */
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.stat-box {
+    flex: 1 1 250px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 6px solid #6a11cb;
+    /* consistent purple border */
+    overflow: hidden;
+}
+
+.stat-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(106, 17, 203, 0.25);
+}
+
+.stat-box h4 {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.stat-box .value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2575fc;
+    /* blue accent for numbers */
+}
+
+/* ================= CHARTS ================= */
+.charts-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.chart-container {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(106, 17, 203, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.chart-container:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(37, 117, 252, 0.25);
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .Main-container {
+        flex-direction: column;
+    }
+
+    .Left-container {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+
+    .Middle-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-btn,
+    .payment,
+    .logout-btn {
+        font-size: 14px;
+    }
+
+    .Middle-container h1 {
+        font-size: 22px;
+    }
+
+    .stat-box .value {
+        font-size: 22px;
+    }
+}

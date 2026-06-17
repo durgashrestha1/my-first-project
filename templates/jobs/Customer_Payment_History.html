@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Activities</title>
+    <link rel="stylesheet" href="{% static 'jobs/Customer_Payments_History.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="{{ site_logo_url }}" alt="Site Logo" />
+        </div>
+
+        <div class="dropdown-box">
+            <form method="get" action="{% url 'search_technicians' %}">
+                <select name="skill" onchange="this.form.submit()">
+                    <option selected disabled>What type of technician do you need?</option>
+                    {% for skill in available_skills %}
+                    <option value="{{ skill.name }}">{{ skill.name }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <div class="header-icons">
+            <div class="profile">
+                {% if customer_profile_picture %}
+                <img src="{{ customer_profile_picture.url }}" alt="Profile">
+                {% else %}
+                <div class="profile-placeholder"></div>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <p class="welcome-text">
+                Welcome Back <br />
+                <span>{{ customer_name }}</span>
+            </p>
+
+            <nav class="nav-links">
+                <a href="{% url 'Customer_Dashboard' %}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-credit-card"></i> Payment History</a>
+                <a href="{% url 'Customer_Activities' %}" class = "nav-item">
+                    <i class="fas fa-clipboard-list" ></i> Posted Jobs
+                </a>    
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+
+        <div class="job-stats">
+            <div class="stat-item total">
+                <div class="stat-top">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Total Jobs Posted</span>
+                </div>
+                <div class="stat-count">{{ total_jobs_count }}</div>
+            </div>
+        
+            <div class="stat-item active">
+                <div class="stat-top">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Active Jobs</span>
+                </div>
+                <div class="stat-count">{{ active_jobs_count }}</div>
+            </div>
+        
+        
+            <div class="stat-item completed">
+                <div class="stat-top">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Completed Jobs</span>
+                </div>
+                <div class="stat-count">{{ completed_jobs_count }}</div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <h2>Payment History</h2>
+
+            <div class="payment-cards">
+                {% if payments %}
+                {% for payment in payments %}
+                <div class="payment-card">
+                    <div class="card-header">
+                        <h3>{{ payment.job_interest.job.title }}</h3>
+                        <span class="date">{{ payment.created_at|date:"Y-m-d H:i" }}</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Technician:</strong> {{ payment.technician_full_name }}</p>
+                        <p><strong>Amount:</strong> रू {{ payment.amount|floatformat:2 }}</p>
+
+                        {% if payment.voucher %}
+                        <p><strong>Voucher:</strong></p>
+                        <img src="{{ payment.voucher.url }}" alt="Voucher" class="voucher-image">
+                        {% else %}
+                        <p><strong>Voucher:</strong> N/A</p>
+                        {% endif %}
+
+                        <p>
+                            <strong>Status:</strong>
+                            {% if payment.is_verified %}
+                            <i class="fas fa-check-circle verified"></i> Verified
+                            {% else %}
+                            <i class="fas fa-times-circle unverified"></i> Pending
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No payment history found.</p>
+                {% endif %}
+            </div>
+        </main>
+
+
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <a href="{% url 'home' %}" class="footer-logo">
+                <img src="{{ site_logo_url }}" alt="Site Logo" />
+            </a>
+            <span class="footer-text">Connecting you with trusted local technicians</span>
+        </div>
+    </footer>
+</body>
+
+</html>

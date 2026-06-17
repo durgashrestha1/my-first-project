@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SewaMitra | Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="{% static 'auth_app/Contact_Us.css' %}">
+</head>
+
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="footer-logo">
+        <img src="{{ site_logo_url }}" alt="Site Logo" />
+
+        </a>
+        <h1>SewaMitra</h1>
+    </header>
+
+    <main>
+        <h2>We’re Here to Help!</h2>
+        <p class="description">Have a question, feedback, or need assistance? Get in touch with our team. We’d love to
+            hear from you.</p>
+
+        <div class="contact-details">
+            <p><i class="fas fa-envelope"></i> Email:sewamitra7@gmail.com</p>
+            <p><i class="fas fa-phone"></i> Phone: +977-9806576958</p>
+            <p><i class="fas fa-map-marker-alt"></i> Office Address: SewaMitra HQ, Damauli, Tanahun, Nepal</p>
+            <p><i class="fas fa-clock"></i> Support Hours: Sunday – Saturday<br />Time: Negotiable with the technician
+                and customer</p>
+        </div>
+
+        <div class="mission">
+            Our Mission: To simplify the hiring and working process for technicians and empower them through better
+            visibility, fair opportunities, and reliable connections.
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 SewaMitra. All rights reserved.
+    </footer>
+</body>
+
+</html>

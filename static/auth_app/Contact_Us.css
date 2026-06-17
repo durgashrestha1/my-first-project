@@ -1,0 +1,120 @@
+:root {
+    --primary-color: #007BFF;
+    --secondary-color: #ffffff;
+    --accent-color: #f0f4ff;
+    --text-color: #333;
+    --shadow-color: rgba(0, 123, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+}
+
+header img {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 700px;
+    margin: 3rem auto 3rem;
+    background-color: var(--accent-color);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    text-align: center;
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+p.description {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.contact-details {
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.contact-details p {
+    margin: 0.7rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.contact-details i {
+    color: var(--primary-color);
+    min-width: 22px;
+    font-size: 1.3rem;
+}
+
+.mission {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: #f0f0f0;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 2rem 1rem 3rem;
+        padding: 2rem 1.5rem;
+    }
+
+    .mission {
+        max-width: 100%;
+        padding: 1rem 1rem;
+    }
+}
